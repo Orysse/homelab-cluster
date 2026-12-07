@@ -52,7 +52,6 @@ spec:
             - { name: ND_LOGLEVEL, value: info }
             - { name: ND_ENABLEGRAVATAR, value: "false" }
             - { name: ND_ENABLEINSIGHTSCOLLECTOR, value: "false" }
-            - { name: ND_AGENTS, value: "lastfm,deezer,listenbrainz" }   # 0.65 dropped lastfm from the default; keep it for bios and similar artists
             # Transcoding is the one thing that can eat kube-0: a few at a time, and stop ffmpeg when the client leaves.
             - { name: ND_TRANSCODING_MAXCONCURRENT, value: "3" }
             - { name: ND_TRANSCODING_MAXCONCURRENTPERUSER, value: "2" }

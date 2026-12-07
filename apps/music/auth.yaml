@@ -100,6 +100,7 @@ spec:
             - --http-address=0.0.0.0:4180
             - --reverse-proxy=true             # behind the Gateway: trusts X-Forwarded-*
             - --upstream=http://lidarr.music.svc.cluster.local
+            - --upstream-timeout=300s          # an interactive search expands each Soulseek peer directory (5 s timeout each) and takes 90+ s; the default 30 s gave a 502
             - --redirect-url=https://lidarr.int.${DOMAIN}/oauth2/callback
             - --skip-auth-route=^/api/
             - --cookie-secure=true

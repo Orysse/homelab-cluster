@@ -1,6 +1,6 @@
 # Music library on the family NAS (draft)
 
-Status: draft, 2026-11-24. Revises D32 (homelab-nix) for the music library only: D35.
+Status: done. Drafted 2026-11-24, switched the same day, SeaweedFS removed 2026-12-08. Revises D32 (homelab-nix) for the music library only: D35.
 
 ## Why
 
@@ -53,4 +53,4 @@ Status: draft, 2026-11-24. Revises D32 (homelab-nix) for the music library only:
 ## Open
 
 - Export path and whether the NAS volume is btrfs (snapshots).
-- Keep or remove SeaweedFS once the music is off it.
+- ~~Keep or remove SeaweedFS once the music is off it.~~ Removed 2026-12-08.

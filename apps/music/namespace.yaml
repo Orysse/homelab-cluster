@@ -1,6 +1,6 @@
 # Music: Lidarr (what to get), qBittorrent behind a VPN (how), Navidrome (listening at home),
-# Syncthing (the library to the DAP). One shared volume, `music`, on SeaweedFS: Lidarr and
-# qBittorrent mount all of it, so a download is hardlinked into the library inside one mount.
+# Syncthing (the library to the DAP). One shared volume, `music-nas`, on the family NAS: Lidarr
+# and qBittorrent mount all of it, so a download is hardlinked into the library inside one mount.
 ---
 apiVersion: v1
 kind: Namespace

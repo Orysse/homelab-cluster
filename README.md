@@ -33,7 +33,7 @@ apps/                      one app = one directory, listed in apps/kustomization
 ├─ gatus/                  status page, status.${DOMAIN}
 ├─ glance/                 front page, home.int.${DOMAIN} (state read from Gatus, news feeds)
 ├─ headscale/              Tailscale control server, hs.${DOMAIN}
-├─ music/                  Lidarr, qBittorrent behind a VPN, Navidrome, Syncthing (SeaweedFS volume)
+├─ music/                  Lidarr, qBittorrent behind a VPN, Navidrome, Syncthing (the family NAS, NFS)
 └─ trip/                   TREK trip planner, trip.${DOMAIN} (Pocket-ID, family)
 
 docs/adr/                  architecture decisions
@@ -143,9 +143,9 @@ base as `flux-system/sops-age`. If that key changes: update `.sops.yaml`, then
 
 | What | Where | Backup |
 |---|---|---|
-| Databases (Pocket-ID, Headscale, Lidarr, SeaweedFS) | CloudNativePG `main`, local volume on its node | nightly base backup + WAL to Garage (S3) on nuc1, 30 days |
+| Databases (Pocket-ID, Headscale, Lidarr) | CloudNativePG `main`, local volume on its node | nightly base backup + WAL to Garage (S3) on nuc1, 30 days |
 | OpenBao | host subvolume `@openbao` of nuc1, shared with the VM | hourly btrbk snapshots, daily copy to R2 (encrypted) |
-| Music library | SeaweedFS (StorageClass `seaweedfs`), host subvolume `@seaweed` | none: re-fetched by Lidarr |
+| Music library | family NAS (Synology, RAID), NFS volume `music-nas` | none (RAID only): re-fetched by Lidarr |
 | Metrics, logs | VictoriaMetrics, VictoriaLogs on nuc1 | none (90 and 30 days kept) |
 
 ## Access

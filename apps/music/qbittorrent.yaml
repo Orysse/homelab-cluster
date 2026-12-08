@@ -329,7 +329,7 @@ spec:
             claimName: qbittorrent-config
         - name: music
           persistentVolumeClaim:
-            claimName: music-nas   # the family NAS (nas.yaml, D35); `music` (SeaweedFS) kept read-only as a fallback until removed
+            claimName: music-nas   # the family NAS (nas.yaml, D35)
         - name: abel
           persistentVolumeClaim:
             claimName: abel-video

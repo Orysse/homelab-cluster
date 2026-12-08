@@ -9,7 +9,6 @@ resources:
   - network-policy.yaml
   - databases/pocket-id.yaml
   - databases/headscale.yaml
-  - databases/seaweedfs.yaml
   - databases/lidarr.yaml
   - databases/media.yaml
   - databases/paperclip.yaml

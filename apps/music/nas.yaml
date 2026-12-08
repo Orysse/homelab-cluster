@@ -1,9 +1,9 @@
 # The music volume on the family NAS (Synology, 192.168.1.151, RAID): shared folder
 # Music-Abel (quota 500 GB), NFSv4.1, exported read-write to kube-0 only, all users squashed
 # to the NAS admin (files show as 1024:100, mode 777: the apps write as 1000).
-# Draft: docs/superpowers/specs/2026-11-24-music-on-nas.md (D35). Same layout as `music`
-# (library/, downloads/, inbox/, aurral/); copied from SeaweedFS on 2026-11-24 (one-off Job
-# music-to-nas, 47 min, identical file lists), every app mounts this claim since.
+# Draft: docs/superpowers/specs/2026-11-24-music-on-nas.md (D35). Layout: library/,
+# downloads/, inbox/, aurral/; copied from SeaweedFS on 2026-11-24 (one-off Job music-to-nas,
+# 47 min, identical file lists), every app mounts this claim since. SeaweedFS removed 2026-12-08.
 # The mount is made by kubelet on kube-0, not from the pods' network: no-lan-egress does not
 # apply to it. A NAS that is off or rebooting hangs reads (hard mount) until it is back.
 # Nothing SQLite here (D32): databases stay on class `local`.

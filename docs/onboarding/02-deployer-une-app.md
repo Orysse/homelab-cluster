@@ -154,7 +154,7 @@ depuis `apps/headscale/secrets.yaml` (la clé `noise`) en changeant les noms.
 
 ### Une base de données
 
-Pas de SQLite ni de PostgreSQL sur un volume réseau (SeaweedFS) : les verrous y sont mal gérés, et la base
+Pas de SQLite ni de PostgreSQL sur un volume réseau (NFS) : les verrous y sont mal gérés, et la base
 finit corrompue. Il y a un PostgreSQL dans le cluster (CloudNativePG), avec une base par app :
 
 1. Dans `infrastructure/configs/postgres/` : copie `databases/headscale.yaml` en
@@ -183,7 +183,8 @@ spec:
 
 Puis un volume `persistentVolumeClaim: { claimName: data }` monté dans le conteneur. Le
 stockage par défaut est `local` (disque de la VM, `StorageClass` par défaut), **sans
-sauvegarde ni snapshot** : pour des fichiers volumineux, `seaweedfs` (ReadWriteMany).
+sauvegarde ni snapshot**. Pour des fichiers volumineux : un volume NFS statique sur le NAS,
+comme `apps/music/nas.yaml`.
 
 ### Un fichier de configuration
 

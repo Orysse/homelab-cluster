@@ -15,7 +15,6 @@ spec:
     - fromEndpoints:
         - matchLabels: { k8s:io.kubernetes.pod.namespace: pocket-id }
         - matchLabels: { k8s:io.kubernetes.pod.namespace: headscale }
-        - matchLabels: { k8s:io.kubernetes.pod.namespace: seaweedfs }
         - matchLabels: { k8s:io.kubernetes.pod.namespace: music, app.kubernetes.io/name: lidarr }
         - matchLabels: { k8s:io.kubernetes.pod.namespace: media, app.kubernetes.io/name: radarr }
         - matchLabels: { k8s:io.kubernetes.pod.namespace: media, app.kubernetes.io/name: sonarr }

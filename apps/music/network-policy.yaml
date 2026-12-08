@@ -12,7 +12,7 @@
 #   Aurral       from the Gateway; to DNS, Pocket-ID, slskd, Lidarr, Navidrome (listening history), beets
 #                (webhook), public
 #                443/80 (MusicBrainz, Last.fm, ListenBrainz...); not cloudflared's 7844
-# SeaweedFS is not listed: the FUSE mount lives in the CSI mount service, not in these pods.
+# The NAS is not listed: kubelet mounts it (nas.yaml), not these pods.
 ---
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy

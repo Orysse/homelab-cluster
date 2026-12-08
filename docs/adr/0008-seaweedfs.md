@@ -1,6 +1,8 @@
 # ADR 0008: storage classes, SeaweedFS for bulk files
 
-Status: accepted (2026-11-05). Checked by a spike (`spikes/seaweedfs/`), then deployed.
+Status: superseded (2026-12-08). Accepted 2026-11-05, checked by a spike (`spikes/seaweedfs/`),
+deployed, then removed: the music moved to the family NAS (D35,
+`docs/superpowers/specs/2026-11-24-music-on-nas.md`) and nothing else used it.
 
 ## Context
 

@@ -23,6 +23,9 @@ spec:
       toPorts:
         - ports: [{ port: "53", protocol: ANY }]
           rules: { dns: [{ matchPattern: "*" }] }
+    - toEndpoints:                      # Navidrome, straight (Subsonic API with the teubby service account)
+        - matchLabels: { k8s:io.kubernetes.pod.namespace: music, app.kubernetes.io/name: navidrome }
+      toPorts: [{ ports: [{ port: "4533", protocol: TCP }] }]
     - toEntities: [ingress]             # Pocket-ID, once Cilium hands the connection to Envoy
       toPorts: [{ ports: [{ port: "443", protocol: TCP }] }]
     - toCIDRSet:

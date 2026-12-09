@@ -69,6 +69,9 @@ spec:
     - fromEndpoints:   # Aurral: listening history over the Subsonic API (user and password, not the ExtAuth header)
         - matchLabels: { app.kubernetes.io/name: aurral }
       toPorts: [{ ports: [{ port: "4533", protocol: TCP }] }]
+    - fromEndpoints:   # teubby back: Subsonic API with its own service account (search, stream, covers)
+        - matchLabels: { k8s:io.kubernetes.pod.namespace: teubby, app.kubernetes.io/name: teubby-back }
+      toPorts: [{ ports: [{ port: "4533", protocol: TCP }] }]
     - fromEndpoints:   # SUB/WAVE: the Gateway checks the CLIENT identity too, so navidrome-api.int needs this as well.
         - matchLabels: { k8s:io.kubernetes.pod.namespace: subwave, app.kubernetes.io/name: subwave }
       toPorts: [{ ports: [{ port: "4533", protocol: TCP }] }]

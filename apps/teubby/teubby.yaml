@@ -101,8 +101,8 @@ spec:
             httpGet: { path: /healthz, port: http }
             periodSeconds: 30
           resources:
-            requests: { cpu: 20m, memory: 64Mi }       # guess, not measured: adjust after a week
-            limits: { memory: 256Mi }
+            requests: { cpu: 50m, memory: 192Mi }
+            limits: { memory: 1Gi }      # yt-dlp + deno (YouTube JS) peak well above 256Mi; OOM kills the whole pod
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true

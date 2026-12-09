@@ -74,7 +74,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: back
-          image: ghcr.io/orysse/teubby-back:0.1.0
+          image: ghcr.io/orysse/teubby-back:0.2.0
           env:
             - { name: TZ, value: Europe/Paris }
             - { name: HOME, value: /tmp }                       # yt-dlp cache
@@ -89,9 +89,8 @@ spec:
                 secretKeyRef: { name: teubby-oidc-credentials, key: client_id }
             - { name: TEUBBY_OIDC_CLIENT_SECRET_FILE, value: /run/secrets/oidc/client_secret }
             - { name: TEUBBY_DB_PATH, value: /data/teubby.db }
-            # TODO: the users who administer Teubby: "sub:<Pocket-ID user id>" or "email:<address>",
-            # comma separated. Empty = no admin.
-            - { name: TEUBBY_ADMINS, value: "" }
+            # Members of the Pocket-ID group "admins" are Teubby admins (read at login).
+            - { name: TEUBBY_ADMIN_GROUP, value: admins }
             # yt-dlp path inside the teubby-back image (flake image puts it in /bin).
             - { name: TEUBBY_YTDLP_PATH, value: /bin/yt-dlp }
           ports:

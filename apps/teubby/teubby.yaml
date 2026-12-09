@@ -42,7 +42,10 @@ spec:
   callbackUrls: ["https://teubby.${DOMAIN}/auth/callback"]
   pkceEnabled: true
   allowedUserGroups:
-    - { name: admins, namespace: pocket-id }   # TODO: add the group of the people allowed to sign in
+    - { name: admins, namespace: pocket-id }
+    - { name: users, namespace: pocket-id }
+    - { name: family, namespace: pocket-id }
+    - { name: visitors, namespace: pocket-id }
   launchUrl: https://teubby.${DOMAIN}
 ---
 apiVersion: apps/v1

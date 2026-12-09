@@ -109,6 +109,20 @@ spec:
           selector:
             matchExpressions:
               - { key: gateway-access, operator: In, values: [public, both] }
+    - name: teubby
+      protocol: HTTPS
+      port: 443
+      hostname: teubby.${DOMAIN}
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: wildcard-tls
+      allowedRoutes:
+        namespaces:
+          from: Selector
+          selector:
+            matchExpressions:
+              - { key: gateway-access, operator: In, values: [public, both] }
     - name: trip
       protocol: HTTPS
       port: 443

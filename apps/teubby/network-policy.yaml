@@ -1,0 +1,45 @@
+# back: from the Gateway only; to DNS, Pocket-ID (OIDC discovery and token exchange, through the
+# public Gateway, as in apps/trip) and the public Internet on 443 (yt-dlp: YouTube, googlevideo,
+# SoundCloud). Private ranges stay closed.
+# shortcut: any public host on 443, no per-service list (googlevideo hosts change); narrow to
+# toFQDNs if the list ever settles.
+# front: from the Gateway only, reaches nothing (not even DNS).
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: teubby-back
+  namespace: teubby
+spec:
+  endpointSelector:
+    matchLabels: { app.kubernetes.io/name: teubby-back }
+  enableDefaultDeny: { ingress: true, egress: true }
+  ingress:
+    - fromEntities: [ingress]
+      toPorts: [{ ports: [{ port: "8080", protocol: TCP }] }]
+  egress:
+    - toEndpoints:
+        - matchLabels: { k8s:io.kubernetes.pod.namespace: kube-system, k8s-app: kube-dns }
+      toPorts:
+        - ports: [{ port: "53", protocol: ANY }]
+          rules: { dns: [{ matchPattern: "*" }] }
+    - toEntities: [ingress]             # Pocket-ID, once Cilium hands the connection to Envoy
+      toPorts: [{ ports: [{ port: "443", protocol: TCP }] }]
+    - toCIDRSet:
+        - cidr: 0.0.0.0/0
+          except: [10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 100.64.0.0/10, 169.254.0.0/16]
+      toPorts: [{ ports: [{ port: "443", protocol: TCP }] }]
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: teubby-front
+  namespace: teubby
+spec:
+  endpointSelector:
+    matchLabels: { app.kubernetes.io/name: teubby-front }
+  enableDefaultDeny: { ingress: true, egress: true }
+  egress: [{}]                 # no egress rule = Cilium would not deny; an empty rule allows nothing
+  ingress:
+    - fromEntities: [ingress]
+      toPorts: [{ ports: [{ port: "8080", protocol: TCP }] }]

@@ -1,9 +1,12 @@
-# Teubby at teubby.${DOMAIN}: shared music room. Two images, one public host:
-#   teubby-back  (Go, SQLite on a `local` volume, no snapshot): /ws/, /auth/, /api/, POST /player/login
-#   teubby-front (static nginx): everything else.
+# Teubby at teubby.${DOMAIN}: shared music room, deployed from its own Helm chart
+# (oci://ghcr.io/orysse/charts/teubby, HelmRelease below). Two images, one public host:
+#   back  (Go, SQLite on a `local` volume, no snapshot): /ws/, /auth/, /api/, POST /player/login
+#   front (static nginx): everything else.
 # Back is single replica, Recreate: SQLite and the room state live in memory.
 # The OIDC client secret reaches the pod as a file from the Secret the Pocket-ID operator
 # writes in this namespace (teubby-oidc-credentials, ADR 0004).
+# Namespace, PVC, Pocket-ID client and secrets stay here; the chart renders the Deployments,
+# Services and HTTPRoute (pod labels: app.kubernetes.io/name=teubby, component=back|front).
 ---
 apiVersion: v1
 kind: Namespace
@@ -48,233 +51,83 @@ spec:
     - { name: visitors, namespace: pocket-id }
   launchUrl: https://teubby.${DOMAIN}
 ---
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: teubby-back
-  namespace: teubby
-spec:
-  replicas: 1
-  revisionHistoryLimit: 3
-  strategy:
-    type: Recreate
-  selector:
-    matchLabels:
-      app.kubernetes.io/name: teubby-back
-  template:
-    metadata:
-      labels:
-        app.kubernetes.io/name: teubby-back
-    spec:
-      automountServiceAccountToken: false
-      enableServiceLinks: false
-      securityContext:
-        runAsNonRoot: true
-        runAsUser: 65534
-        runAsGroup: 65534
-        fsGroup: 65534
-        seccompProfile:
-          type: RuntimeDefault
-      containers:
-        - name: back
-          image: ghcr.io/orysse/teubby-back:0.9.0
-          env:
-            - { name: TZ, value: Europe/Paris }
-            - { name: HOME, value: /tmp }                       # yt-dlp cache
-            - { name: TEUBBY_LISTEN_ADDR, value: "0.0.0.0:8080" }   # default is loopback only
-            - { name: TEUBBY_PUBLIC_ORIGIN, value: "https://teubby.${DOMAIN}" }
-            # The Gateway's Envoy reaches the pod from the pod network (k3s cluster CIDR, as in
-            # pocket-id.yaml: homelab-nix modules/k3s/cilium.nix, ipv4NativeRoutingCIDR).
-            - { name: TEUBBY_TRUSTED_PROXIES, value: "10.42.0.0/16" }
-            - { name: TEUBBY_OIDC_ISSUER, value: "https://auth.${DOMAIN}" }
-            - name: TEUBBY_OIDC_CLIENT_ID
-              valueFrom:
-                secretKeyRef: { name: teubby-oidc-credentials, key: client_id }
-            - { name: TEUBBY_OIDC_CLIENT_SECRET_FILE, value: /run/secrets/oidc/client_secret }
-            - { name: TEUBBY_NAVIDROME_URL, value: "http://navidrome.music.svc.cluster.local" }   # straight, like SUB/WAVE
-            - { name: TEUBBY_NAVIDROME_USER, value: teubby }
-            - { name: TEUBBY_NAVIDROME_PASSWORD_FILE, value: /run/secrets/navidrome/password }
-            - name: TEUBBY_SPOTIFY_CLIENT_ID
-              valueFrom: { secretKeyRef: { name: spotify, key: client_id, optional: true } }
-            - { name: TEUBBY_SPOTIFY_CLIENT_SECRET_FILE, value: /run/secrets/spotify/client_secret }
-            - { name: TEUBBY_TOKEN_KEY_FILE, value: /run/secrets/token-key/key }
-            - { name: TEUBBY_DB_PATH, value: /data/teubby.db }
-            # Members of the Pocket-ID group "admins" are Teubby admins (read at login).
-            - { name: TEUBBY_ADMIN_GROUP, value: admins }
-            # yt-dlp path inside the teubby-back image (flake image puts it in /bin).
-            - { name: TEUBBY_YTDLP_PATH, value: /bin/yt-dlp }
-          ports:
-            - { name: http, containerPort: 8080 }
-          readinessProbe:
-            httpGet: { path: /healthz, port: http }
-          livenessProbe:
-            httpGet: { path: /healthz, port: http }
-            periodSeconds: 30
-          resources:
-            requests: { cpu: 50m, memory: 192Mi }
-            limits: { memory: 1Gi }      # yt-dlp + deno (YouTube JS) peak well above 256Mi; OOM kills the whole pod
-          securityContext:
-            allowPrivilegeEscalation: false
-            readOnlyRootFilesystem: true
-            capabilities:
-              drop: ["ALL"]
-          volumeMounts:
-            - { name: data, mountPath: /data }
-            - { name: tmp, mountPath: /tmp }
-            - { name: oidc, mountPath: /run/secrets/oidc, readOnly: true }
-            - { name: navidrome, mountPath: /run/secrets/navidrome, readOnly: true }
-            - { name: spotify, mountPath: /run/secrets/spotify, readOnly: true }
-            - { name: token-key, mountPath: /run/secrets/token-key, readOnly: true }
-      volumes:
-        - name: data
-          persistentVolumeClaim:
-            claimName: data
-        - name: tmp
-          emptyDir:
-            sizeLimit: 128Mi
-        - name: oidc
-          secret:
-            secretName: teubby-oidc-credentials
-            defaultMode: 0440
-            items:
-              - { key: client_secret, path: client_secret }
-        - name: navidrome
-          secret:
-            secretName: navidrome
-            defaultMode: 0440
-            items:
-              - { key: password, path: password }
-        - name: spotify
-          secret:
-            secretName: spotify
-            optional: true
-            defaultMode: 0440
-            items:
-              - { key: client_secret, path: client_secret }
-        - name: token-key
-          secret:
-            secretName: token-key
-            optional: true
-            defaultMode: 0440
-            items:
-              - { key: key, path: key }
----
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: teubby-front
-  namespace: teubby
-spec:
-  replicas: 1
-  revisionHistoryLimit: 3
-  selector:
-    matchLabels:
-      app.kubernetes.io/name: teubby-front
-  template:
-    metadata:
-      labels:
-        app.kubernetes.io/name: teubby-front
-    spec:
-      automountServiceAccountToken: false
-      enableServiceLinks: false
-      securityContext:
-        runAsNonRoot: true
-        runAsUser: 65534
-        runAsGroup: 65534
-        seccompProfile:
-          type: RuntimeDefault
-      containers:
-        - name: front
-          image: ghcr.io/orysse/teubby-front:0.9.0
-          ports:
-            - { name: http, containerPort: 8080 }
-          readinessProbe:
-            httpGet: { path: /healthz, port: http }
-          livenessProbe:
-            httpGet: { path: /healthz, port: http }
-            periodSeconds: 30
-          resources:
-            requests: { cpu: 10m, memory: 16Mi }
-            limits: { memory: 64Mi }
-          securityContext:
-            allowPrivilegeEscalation: false
-            readOnlyRootFilesystem: true
-            capabilities:
-              drop: ["ALL"]
-          volumeMounts:
-            - { name: tmp, mountPath: /tmp }
-      volumes:
-        - name: tmp
-          emptyDir:
-            sizeLimit: 16Mi
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: teubby-back
-  namespace: teubby
-spec:
-  selector:
-    app.kubernetes.io/name: teubby-back
-  ports:
-    - { name: http, port: 80, targetPort: http }
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: teubby-front
-  namespace: teubby
-spec:
-  selector:
-    app.kubernetes.io/name: teubby-front
-  ports:
-    - { name: http, port: 80, targetPort: http }
----
-# Security headers like trip: no X-Frame-Options or CSP here, the apps set their own (the back's
-# CSP has frame-ancestors 'none' and allows the YouTube/SoundCloud embeds).
-apiVersion: gateway.networking.k8s.io/v1
-kind: HTTPRoute
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: HelmRepository
 metadata:
   name: teubby
   namespace: teubby
 spec:
-  parentRefs:
-    - name: public
-      namespace: gateway
-      sectionName: teubby
-  hostnames:
-    - teubby.${DOMAIN}
-  rules:
-    # Back. request: 0s so Envoy does not cut the long-lived WebSockets (as subwave's stream);
-    # Cilium's Envoy passes websocket upgrades.
-    - matches:
-        - path: { type: PathPrefix, value: /ws/ }
-      timeouts:
-        request: 0s
-      filters: &headers
-        - type: ResponseHeaderModifier
-          responseHeaderModifier:
-            set:
-              - { name: Strict-Transport-Security, value: "max-age=31536000; includeSubDomains" }
-              - { name: X-Content-Type-Options, value: nosniff }
-              - { name: Referrer-Policy, value: strict-origin-when-cross-origin }
-      backendRefs:
-        - name: teubby-back
-          port: 80
-    - matches:
-        - path: { type: PathPrefix, value: /auth/ }
-        - path: { type: PathPrefix, value: /api/ }
-        - path: { type: Exact, value: /healthz }
-        - path: { type: Exact, value: /player/login }
-          method: POST
-      filters: *headers
-      backendRefs:
-        - name: teubby-back
-          port: 80
-    # Front: everything else, including GET /player/login.
-    - matches:
-        - path: { type: PathPrefix, value: / }
-      filters: *headers
-      backendRefs:
-        - name: teubby-front
-          port: 80
+  type: oci
+  interval: 24h
+  url: oci://ghcr.io/orysse/charts
+---
+# fullnameOverride: the hand-written Deployments, Services and HTTPRoute were named teubby-back,
+# teubby-front and teubby; the chart would render the same names (release "teubby") and Helm
+# refuses to adopt objects it did not create. teubby-app-* never collides, the old objects are
+# pruned by the apps Kustomization, and the PVC `data` stays declared above (existingClaim).
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: teubby
+  namespace: teubby
+spec:
+  interval: 1h
+  chart:
+    spec:
+      chart: teubby
+      version: "0.9.0"          # image tags follow the chart's appVersion
+      sourceRef:
+        kind: HelmRepository
+        name: teubby
+  install:
+    remediation:
+      retries: 3
+  upgrade:
+    remediation:
+      retries: 3
+  values:
+    fullnameOverride: teubby-app
+    publicOrigin: https://teubby.${DOMAIN}
+    # The Gateway's Envoy reaches the pod from the pod network (k3s cluster CIDR, as in
+    # pocket-id.yaml: homelab-nix modules/k3s/cilium.nix, ipv4NativeRoutingCIDR).
+    trustedProxies: ["10.42.0.0/16"]
+    timezone: Europe/Paris
+    # The client Secret is written by the Pocket-ID operator (PocketIDOIDCClient above).
+    oidc:
+      issuer: https://auth.${DOMAIN}
+      existingSecret: teubby-oidc-credentials
+      clientIdKey: client_id
+      clientSecretKey: client_secret
+    navidrome:                  # straight to the Service, like SUB/WAVE
+      enabled: true
+      url: http://navidrome.music.svc.cluster.local
+      user: teubby
+      existingSecret: navidrome
+      passwordKey: password
+    spotify:                    # secrets.yaml: filled by hand in OpenBao (Secret `spotify`)
+      enabled: true
+      existingSecret: spotify
+      clientIdKey: client_id
+      clientSecretKey: client_secret
+    tokenKey:
+      existingSecret: token-key
+      key: key
+    policy:
+      auth:
+        oidc:
+          admin_groups: [admins]   # Pocket-ID group "admins" = Teubby admins (was TEUBBY_ADMIN_GROUP)
+    back:
+      persistence:
+        existingClaim: data        # the PVC declared above, never created or pruned by Helm
+      resources:                   # yt-dlp + deno peak well above 256Mi; OOM kills the whole pod
+        requests: { cpu: 50m, memory: 192Mi }
+        limits: { memory: 1Gi }
+    front:
+      resources:
+        requests: { cpu: 10m, memory: 16Mi }
+        limits: { memory: 64Mi }
+    # Security headers like trip: no X-Frame-Options or CSP here, the apps set their own.
+    httpRoute:
+      enabled: true
+      parentRefs:
+        - { name: public, namespace: gateway, sectionName: teubby }

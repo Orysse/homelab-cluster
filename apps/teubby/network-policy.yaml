@@ -12,7 +12,7 @@ metadata:
   namespace: teubby
 spec:
   endpointSelector:
-    matchLabels: { app.kubernetes.io/name: teubby-back }
+    matchLabels: { app.kubernetes.io/name: teubby, app.kubernetes.io/component: back }
   enableDefaultDeny: { ingress: true, egress: true }
   ingress:
     - fromEntities: [ingress]
@@ -40,7 +40,7 @@ metadata:
   namespace: teubby
 spec:
   endpointSelector:
-    matchLabels: { app.kubernetes.io/name: teubby-front }
+    matchLabels: { app.kubernetes.io/name: teubby, app.kubernetes.io/component: front }
   enableDefaultDeny: { ingress: true, egress: true }
   egress: [{}]                 # no egress rule = Cilium would not deny; an empty rule allows nothing
   ingress:

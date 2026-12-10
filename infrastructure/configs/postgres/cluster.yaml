@@ -44,6 +44,7 @@ spec:
       - { name: lidarr, login: true, passwordSecret: { name: lidarr-db } }
       - { name: media, login: true, passwordSecret: { name: media-db } }    # radarr, sonarr, prowlarr
       - { name: paperclip, login: true, passwordSecret: { name: paperclip-db } }
+      - { name: teubby, login: true, passwordSecret: { name: teubby-db } }
   # Cutover only (v2 -> v3): copies the databases and roles from PostgreSQL on nuc1, then
   # never runs again. Removed after the cutover, with externalClusters.
   bootstrap:

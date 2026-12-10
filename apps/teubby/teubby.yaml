@@ -75,7 +75,7 @@ spec:
   chart:
     spec:
       chart: teubby
-      version: "0.9.1"          # image tags follow the chart's appVersion
+      version: "0.10.0" # image tags follow the chart's appVersion
       sourceRef:
         kind: HelmRepository
         name: teubby
@@ -98,13 +98,13 @@ spec:
       existingSecret: teubby-oidc-credentials
       clientIdKey: client_id
       clientSecretKey: client_secret
-    navidrome:                  # straight to the Service, like SUB/WAVE
+    navidrome: # straight to the Service, like SUB/WAVE
       enabled: true
       url: http://navidrome.music.svc.cluster.local
       user: teubby
       existingSecret: navidrome
       passwordKey: password
-    spotify:                    # secrets.yaml: filled by hand in OpenBao (Secret `spotify`)
+    spotify: # secrets.yaml: filled by hand in OpenBao (Secret `spotify`)
       enabled: true
       existingSecret: spotify
       clientIdKey: client_id
@@ -115,11 +115,19 @@ spec:
     policy:
       auth:
         oidc:
-          admin_groups: [admins]   # Pocket-ID group "admins" = Teubby admins (was TEUBBY_ADMIN_GROUP)
+          admin_groups: [admins] # Pocket-ID group "admins" = Teubby admins (was TEUBBY_ADMIN_GROUP)
+    # PostgreSQL (CNPG cluster main, postgres/databases/teubby.yaml); parts mode, the back escapes
+    # the generated password itself. import.fromClaim mounts the old SQLite PVC read-only at
+    # /import for the one-off `teubby import-sqlite /import/teubby.db`; drop it after the switchover.
+    database:
+      type: postgres
+      host: main-rw.postgres.svc.cluster.local
+      name: teubby
+      existingSecret: teubby-db
+      import:
+        fromClaim: data
     back:
-      persistence:
-        existingClaim: data        # the PVC declared above, never created or pruned by Helm
-      resources:                   # yt-dlp + deno peak well above 256Mi; OOM kills the whole pod
+      resources: # yt-dlp + deno peak well above 256Mi; OOM kills the whole pod
         requests: { cpu: 50m, memory: 192Mi }
         limits: { memory: 1Gi }
     front:

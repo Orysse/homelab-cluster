@@ -12,3 +12,4 @@ resources:
   - databases/lidarr.yaml
   - databases/media.yaml
   - databases/paperclip.yaml
+  - databases/teubby.yaml

@@ -18,6 +18,9 @@ spec:
     - fromEntities: [ingress]
       toPorts: [{ ports: [{ port: "8080", protocol: TCP }] }]
   egress:
+    - toEndpoints:                      # PostgreSQL (postgres/databases/teubby.yaml)
+        - matchLabels: { k8s:io.kubernetes.pod.namespace: postgres, cnpg.io/cluster: main }
+      toPorts: [{ ports: [{ port: "5432", protocol: TCP }] }]
     - toEndpoints:
         - matchLabels: { k8s:io.kubernetes.pod.namespace: kube-system, k8s-app: kube-dns }
       toPorts:

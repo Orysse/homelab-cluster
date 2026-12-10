@@ -1,0 +1,65 @@
+# teubby: one database owned by the role teubby (cluster.yaml). The password: generated
+# once, kept in OpenBao at kv/apps/teubby/db, read back from there (credentials.yaml); the app
+# reads the same entry (apps/teubby/secrets.yaml). The path starts with the app's namespace:
+# the cluster secret store only reads kv/apps/<namespace>/*.
+---
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: teubby-db-generated
+  namespace: postgres
+spec:
+  refreshInterval: "0"            # generated once
+  target:
+    name: teubby-db-generated
+    template:
+      data:
+        username: teubby
+        password: "{{ .password }}"
+  dataFrom:
+    - sourceRef:
+        generatorRef:
+          apiVersion: generators.external-secrets.io/v1alpha1
+          kind: ClusterGenerator
+          name: password
+---
+apiVersion: external-secrets.io/v1alpha1
+kind: PushSecret
+metadata:
+  name: teubby-db
+  namespace: postgres
+spec:
+  refreshInterval: 1h
+  updatePolicy: IfNotExists       # never replaces what OpenBao holds
+  secretStoreRefs:
+    - { kind: SecretStore, name: openbao-writer }
+  selector:
+    secret: { name: teubby-db-generated }
+  data:
+    - match:
+        remoteRef: { remoteKey: teubby/db }
+---
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: teubby-db
+  namespace: postgres
+spec:
+  refreshInterval: 1h
+  secretStoreRef: { kind: SecretStore, name: openbao-writer }
+  target:
+    name: teubby-db
+    template:
+      type: kubernetes.io/basic-auth
+  dataFrom:
+    - extract: { key: teubby/db }
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: teubby
+  namespace: postgres
+spec:
+  cluster: { name: main }
+  name: teubby
+  owner: teubby

@@ -20,6 +20,7 @@ spec:
         - matchLabels: { k8s:io.kubernetes.pod.namespace: media, app.kubernetes.io/name: sonarr }
         - matchLabels: { k8s:io.kubernetes.pod.namespace: media, app.kubernetes.io/name: prowlarr }
         - matchLabels: { k8s:io.kubernetes.pod.namespace: paperclip, app.kubernetes.io/name: paperclip }
+        - matchLabels: { k8s:io.kubernetes.pod.namespace: teubby, app.kubernetes.io/name: teubby, app.kubernetes.io/component: back }
       toPorts: [{ ports: [{ port: "5432", protocol: TCP }] }]
     - fromEndpoints:
         - matchLabels: { k8s:io.kubernetes.pod.namespace: cnpg-system, app.kubernetes.io/name: cloudnative-pg }

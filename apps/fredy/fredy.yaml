@@ -1,0 +1,89 @@
+# Fredy: watches listing sites (leboncoin, SeLoger...) for the searches set in its UI and
+# pushes new ads to ntfy (http://ntfy.ntfy.svc.cluster.local, topic fredy, user fredy).
+# No OIDC of its own: oauth2-proxy (auth.yaml) is the only way in, so its default
+# admin/admin login is never exposed; change it at the first visit anyway.
+# SQLite on the PVC (conf, db and HOME = Chromium's profile): one replica, Recreate.
+# Chromium is bundled and only runs while a search job runs.
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: data
+  namespace: fredy
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: local
+  resources:
+    requests:
+      storage: 2Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fredy
+  namespace: fredy
+spec:
+  replicas: 1
+  revisionHistoryLimit: 3
+  strategy: { type: Recreate }
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: fredy
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: fredy
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000                # the image's `node`: its entrypoint then skips chown and the user switch
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: fredy
+          image: ghcr.io/orangecoding/fredy:32.0.1@sha256:5d24c614d6645a0dfff9817fc37bb433ca7df2c764ed0de367e6759a21d3bdda
+          env:
+            - { name: HOME, value: /home/node }   # not set when the entrypoint does not switch user
+          ports:
+            - { name: http, containerPort: 9998 }
+          readinessProbe:
+            tcpSocket: { port: http }
+            initialDelaySeconds: 10
+          livenessProbe:
+            tcpSocket: { port: http }
+            periodSeconds: 30
+          resources:
+            requests: { cpu: 20m, memory: 160Mi }
+            limits: { memory: 1Gi }        # Chromium during a scrape; /dev/shm below counts in it
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - { name: data, mountPath: /conf, subPath: conf }
+            - { name: data, mountPath: /db, subPath: db }
+            - { name: data, mountPath: /home/node, subPath: home }
+            - { name: tmp, mountPath: /tmp }
+            - { name: shm, mountPath: /dev/shm }
+      volumes:
+        - name: data
+          persistentVolumeClaim: { claimName: data }
+        - name: tmp
+          emptyDir: { sizeLimit: 256Mi }
+        - name: shm
+          emptyDir: { medium: Memory, sizeLimit: 256Mi }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: fredy
+  namespace: fredy
+spec:
+  selector:
+    app.kubernetes.io/name: fredy
+  ports:
+    - { name: http, port: 80, targetPort: http }

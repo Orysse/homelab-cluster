@@ -1,0 +1,17 @@
+# ntfy: reached by the internal Gateway (phone, browser) and by Fredy; it calls nobody
+# (no upstream server, no attachments), so no egress at all.
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: ntfy
+  namespace: ntfy
+spec:
+  endpointSelector: {}
+  enableDefaultDeny: { ingress: true, egress: true }
+  ingress:
+    - fromEntities: [ingress]          # the Gateway (Cilium's Envoy)
+      toPorts: [{ ports: [{ port: "8080", protocol: TCP }] }]
+    - fromEndpoints:
+        - matchLabels: { k8s:io.kubernetes.pod.namespace: fredy, app.kubernetes.io/name: fredy }
+      toPorts: [{ ports: [{ port: "8080", protocol: TCP }] }]

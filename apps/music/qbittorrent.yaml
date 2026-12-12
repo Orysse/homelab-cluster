@@ -3,8 +3,8 @@
 # pod, one tunnel: a second tunnel would need a second AirVPN key. Both download into
 # downloads/ of the `music` volume; beets (beets.yaml) is the only writer into library/.
 # VPN: AirVPN, WireGuard keys in OpenBao kv/apps/music/vpn (ExternalSecret qbittorrent-vpn).
-# Ports AirVPN forwards to us (the same on every AirVPN server): 2417 TCP+UDP qBittorrent,
-# 54429 TCP slskd. UIs internal only, behind Pocket-ID (auth.yaml): qbittorrent.int.${DOMAIN},
+# Ports AirVPN forwards to us (the same on every AirVPN server): 29290 TCP+UDP qBittorrent,
+# 34201 TCP slskd. UIs internal only, behind Pocket-ID (auth.yaml): qbittorrent.int.${DOMAIN},
 # slskd.int.${DOMAIN} (slskd: account and keys in kv/apps/music/slskd). Only their proxies and
 # Lidarr may connect (network-policy.yaml), so neither asks for its own password:
 # - qBittorrent: its whole configuration is the ConfigMap qbittorrent-conf, copied over
@@ -38,7 +38,7 @@ data:
 # - DisableAutoTMMByDefault=false: automatic management, so a torrent goes to its category's
 #   folder; the default folder and the categories are on the video NAS (/abel = /volume1/ABEL),
 #   which Radarr and Sonarr mount as /data (remote path mapping /abel/ -> /data/ in each).
-# - Port 2417: the port AirVPN forwards. Lidarr does not use qBittorrent (slskd only).
+# - Port 29290: the port AirVPN forwards. Lidarr does not use qBittorrent (slskd only).
 # Editing this ConfigMap does not restart the pod: `kubectl -n music rollout restart deploy/qbittorrent`.
 apiVersion: v1
 kind: ConfigMap
@@ -63,7 +63,7 @@ data:
     Session\ExcludedFileNames=
     Session\Interface=tun0
     Session\InterfaceName=tun0
-    Session\Port=2417
+    Session\Port=29290
     Session\QueueingSystemEnabled=true
     Session\ShareLimitAction=Stop
     Session\TempPath=/abel/downloads/incomplete/
@@ -184,7 +184,7 @@ spec:
             - { name: VPN_SERVICE_PROVIDER, value: airvpn }
             - { name: VPN_TYPE, value: wireguard }
             - { name: SERVER_COUNTRIES, value: Netherlands }   # gluetun picks a server, fails over
-            - { name: FIREWALL_VPN_INPUT_PORTS, value: "2417,54429" }   # the forwarded ports, through the tunnel only
+            - { name: FIREWALL_VPN_INPUT_PORTS, value: "29290,34201" }   # the forwarded ports, through the tunnel only
             # The UIs, and the cluster's pod and service ranges (DNS, Lidarr), stay reachable.
             - { name: FIREWALL_INPUT_PORTS, value: "8080,5030,8888,8191" }
             # HTTP proxy for Prowlarr (media): its indexer searches, DNS included, leave through the tunnel.
@@ -211,7 +211,7 @@ spec:
           env:
             - { name: TZ, value: Europe/Paris }
             - { name: WEBUI_PORT, value: "8080" }
-            - { name: TORRENTING_PORT, value: "2417" }   # first start only; then the WebUI setting
+            - { name: TORRENTING_PORT, value: "29290" }   # first start only; then the WebUI setting
             - { name: PUID, value: "1000" }
             - { name: PGID, value: "1000" }
           ports:
@@ -235,7 +235,7 @@ spec:
         - name: slskd
           image: ghcr.io/slskd/slskd:0.26.2
           env:
-            - { name: SLSKD_SLSK_LISTEN_PORT, value: "54429" }
+            - { name: SLSKD_SLSK_LISTEN_PORT, value: "34201" }
             - { name: SLSKD_HTTP_PORT, value: "5030" }
             - { name: SLSKD_NO_HTTPS, value: "true" }         # TLS ends at the gateway
             - { name: SLSKD_NO_VERSION_CHECK, value: "true" }

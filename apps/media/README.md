@@ -55,7 +55,7 @@ Set by hand once, in each:
 
 Declared: the whole `qBittorrent.conf` and `categories.json` (ConfigMap `qbittorrent-conf`):
 interface `tun0`, automatic torrent management, default folder `/abel/downloads`, categories
-`radarr` and `sonarr`, port 2417, WebUI open to the pods' subnet only.
+`radarr` and `sonarr`, port 29290, WebUI open to the pods' subnet only.
 Not backed up: the list of torrents (`local` volume). Lost torrents are found again by Radarr
 and Sonarr if still wanted.
 

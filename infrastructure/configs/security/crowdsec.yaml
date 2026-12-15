@@ -2,7 +2,7 @@
 # CVE probes) and shares/receives the community blocklist. ADR 0003.
 #   agents  one per node (DaemonSet), reading the cilium-envoy pod's log on that node: the
 #           Gateway's access log in nginx format (network/gateways.yaml)
-#   LAPI    holds the decisions (bans); no volume: decisions last 4 h and the hub data is
+#   LAPI    holds the decisions (bans); no volume: decisions last 1 h (profiles.yaml below) and the hub data is
 #           downloaded again at start (SQLite on NFS would corrupt)
 # Enforcement is below the cluster: CrowdSec's firewall bouncer on the physical hosts pulls
 # the decisions from the LAPI and drops banned addresses in nftables (homelab-nix
@@ -72,6 +72,43 @@ spec:
               reason: "TREK place photos"
               expression:
                 - "evt.Meta.http_verb == 'GET' && evt.Meta.http_status == '200' && evt.Meta.http_path startsWith '/api/maps/place-photo/'"
+          # Teubby loads a dozen covers at once, the ones Navidrome does not have answer 404:
+          # 11 in a second banned the owner's school address (2026-12-15, http-probing).
+          teubby-cover.yaml: |
+            name: homelab/teubby-cover
+            description: "Ignore Teubby cover misses"
+            whitelist:
+              reason: "Teubby covers"
+              expression:
+                - "evt.Meta.http_verb == 'GET' && evt.Meta.http_status == '404' && evt.Meta.http_path startsWith '/api/nd/cover/'"
+      # The two count-based scenarios only alert (simulation): a visitor on a shared address
+      # (school, public VPN) opening a single-page app looks like a scan to them, and a missed
+      # scanner costs nothing behind the logins. In 6 days 21 of the 27 addresses they caught
+      # also tripped a specific scenario (sensitive files, wordpress, CVE...) that still bans.
+      # `simulation: false` = enforce everything except the listed scenarios.
+      simulation.yaml: |
+        simulation: false
+        exclusions:
+          - crowdsecurity/http-probing
+          - crowdsecurity/http-crawl-non_statics
+      # Bans last 1 h instead of the default 4 h: a false positive on a shared address costs
+      # less, and a scanner rarely comes back to the same place. Same filters as the defaults.
+      profiles.yaml: |
+        name: default_ip_remediation
+        filters:
+          - Alert.Remediation == true && Alert.GetScope() == "Ip"
+        decisions:
+          - type: ban
+            duration: 1h
+        on_success: break
+        ---
+        name: default_range_remediation
+        filters:
+          - Alert.Remediation == true && Alert.GetScope() == "Range"
+        decisions:
+          - type: ban
+            duration: 1h
+        on_success: break
     lapi:
       persistentVolume:
         data: { enabled: false }

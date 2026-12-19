@@ -1,5 +1,5 @@
-# ntfy: push notifications to the phone (Fredy, later Gatus and the backup jobs). Internal
-# Gateway only, so the phone must be on the LAN or the VPN to receive them.
+# ntfy: push notifications to the phone (Fredy, later Gatus and the backup jobs), on the public
+# Gateway (ntfy.${DOMAIN}) so the phone gets them off the VPN; deny-all keeps every topic private.
 # Login is ntfy's own (no OIDC): deny-all by default, users are created once by hand:
 #   kubectl -n ntfy exec deploy/ntfy -- ntfy user add --role=admin <you>
 #   kubectl -n ntfy exec deploy/ntfy -- ntfy user add fredy        # then:
@@ -49,7 +49,7 @@ spec:
           image: binwiederhier/ntfy:v2.38.1@sha256:038da2be5e668fee6d36a62884eea48975e1b71c29a56964e5298c1b9165a573
           args: [serve]
           env:
-            - { name: NTFY_BASE_URL, value: "https://ntfy.int.${DOMAIN}" }
+            - { name: NTFY_BASE_URL, value: "https://ntfy.${DOMAIN}" }
             - { name: NTFY_LISTEN_HTTP, value: ":8080" }
             - { name: NTFY_BEHIND_PROXY, value: "true" }
             - { name: NTFY_CACHE_FILE, value: /var/lib/ntfy/cache.db }
@@ -95,11 +95,11 @@ metadata:
   namespace: ntfy
 spec:
   parentRefs:
-    - name: internal
+    - name: public
       namespace: gateway
-      sectionName: https
+      sectionName: ntfy
   hostnames:
-    - ntfy.int.${DOMAIN}
+    - ntfy.${DOMAIN}
   rules:
     - filters:
         - type: ResponseHeaderModifier

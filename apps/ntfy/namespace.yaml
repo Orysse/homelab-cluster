@@ -4,7 +4,7 @@ kind: Namespace
 metadata:
   name: ntfy
   labels:
-    gateway-access: internal
+    gateway-access: public
     pod-security.kubernetes.io/enforce: restricted
 ---
 apiVersion: v1

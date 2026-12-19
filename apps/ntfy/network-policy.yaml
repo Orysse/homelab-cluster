@@ -1,4 +1,4 @@
-# ntfy: reached by the internal Gateway (phone, browser) and by Fredy; it calls nobody
+# ntfy: reached by the public Gateway (phone, browser) and by Fredy; it calls nobody
 # (no upstream server, no attachments), so no egress at all.
 ---
 apiVersion: cilium.io/v2

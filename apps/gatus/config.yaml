@@ -217,7 +217,7 @@ endpoints:
 
   - name: ntfy
     group: Apps
-    url: https://ntfy.int.${DOMAIN}/v1/health
+    url: https://ntfy.${DOMAIN}/v1/health
     interval: 5m
     conditions:
       - "[STATUS] == 200"

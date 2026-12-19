@@ -75,6 +75,12 @@ pages:
             options: { group: Observabilité }
           - <<: *state
             options: { group: Sites }
+          - <<: *state
+            options: { group: Médias }
+          - <<: *state
+            options: { group: Musique }
+          - <<: *state
+            options: { group: Apps }
 
           - type: rss
             title: Veille

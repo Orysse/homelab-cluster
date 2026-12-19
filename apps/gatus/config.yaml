@@ -1,5 +1,5 @@
 # Gatus configuration: https://github.com/TwiN/gatus#configuration
-# Groups Plateforme, Observabilité and Sites are the ones the front page (Glance) shows; it reads
+# Groups Plateforme, Observabilité, Sites, Médias, Musique and Apps are the ones the front page (Glance) shows; it reads
 # this API, so a name here is what visitors see, and the hostname is the link they follow.
 # Flux substitutes ${DOMAIN}; [STATUS] etc. are Gatus placeholders.
 # Results are kept in memory: history resets when the pod restarts.
@@ -89,7 +89,7 @@ endpoints:
 
   - name: Headlamp
     group: Plateforme
-    url: https://k8s.${DOMAIN}/
+    url: https://k8s.int.${DOMAIN}/
     interval: 5m
     conditions:
       - "[STATUS] == 200"
@@ -112,6 +112,119 @@ endpoints:
   - name: Hubble
     group: Observabilité
     url: https://hubble.int.${DOMAIN}/
+    interval: 5m
+    conditions:
+      - "[STATUS] < 400"
+
+  # Apps. Behind oauth2-proxy (int hosts) the check only proves the route and the proxy answer.
+  - name: Jellyfin
+    group: Médias
+    url: https://jellyfin.${DOMAIN}/health
+    interval: 5m
+    conditions:
+      - "[STATUS] == 200"
+
+  - name: Seerr
+    group: Médias
+    url: https://seerr.${DOMAIN}/api/v1/status
+    interval: 5m
+    conditions:
+      - "[STATUS] == 200"
+
+  - name: Sonarr
+    group: Médias
+    url: https://sonarr.int.${DOMAIN}/
+    interval: 5m
+    conditions:
+      - "[STATUS] < 400"
+
+  - name: Radarr
+    group: Médias
+    url: https://radarr.int.${DOMAIN}/
+    interval: 5m
+    conditions:
+      - "[STATUS] < 400"
+
+  - name: Prowlarr
+    group: Médias
+    url: https://prowlarr.int.${DOMAIN}/
+    interval: 5m
+    conditions:
+      - "[STATUS] < 400"
+
+  - name: Navidrome
+    group: Musique
+    url: https://navidrome.${DOMAIN}/
+    interval: 5m
+    conditions:
+      - "[STATUS] < 400"
+
+  - name: Teubby
+    group: Musique
+    url: https://teubby.${DOMAIN}/
+    interval: 5m
+    conditions:
+      - "[STATUS] < 400"
+
+  - name: Radio
+    group: Musique
+    url: https://radio.${DOMAIN}/
+    interval: 5m
+    conditions:
+      - "[STATUS] < 400"
+
+  - name: Aurral
+    group: Musique
+    url: https://aurral.int.${DOMAIN}/
+    interval: 5m
+    conditions:
+      - "[STATUS] < 400"
+
+  - name: Lidarr
+    group: Musique
+    url: https://lidarr.int.${DOMAIN}/
+    interval: 5m
+    conditions:
+      - "[STATUS] < 400"
+
+  - name: slskd
+    group: Musique
+    url: https://slskd.int.${DOMAIN}/
+    interval: 5m
+    conditions:
+      - "[STATUS] < 400"
+
+  - name: qBittorrent
+    group: Musique
+    url: https://qbittorrent.int.${DOMAIN}/
+    interval: 5m
+    conditions:
+      - "[STATUS] < 400"
+
+  - name: Wall
+    group: Musique
+    url: https://wall.int.${DOMAIN}/
+    interval: 5m
+    conditions:
+      - "[STATUS] < 400"
+
+  - name: TREK
+    group: Apps
+    url: https://trip.${DOMAIN}/
+    interval: 5m
+    conditions:
+      - "[STATUS] < 400"
+
+  - name: ntfy
+    group: Apps
+    url: https://ntfy.int.${DOMAIN}/v1/health
+    interval: 5m
+    conditions:
+      - "[STATUS] == 200"
+
+  - name: Fredy
+    group: Apps
+    url: https://fredy.int.${DOMAIN}/
     interval: 5m
     conditions:
       - "[STATUS] < 400"

@@ -45,3 +45,22 @@ spec:
     - toEndpoints:
         - matchLabels: { k8s:io.kubernetes.pod.namespace: glance, app.kubernetes.io/name: glance }
       toPorts: [{ ports: [{ port: "8080", protocol: TCP }] }]
+    - toEndpoints:
+        - matchLabels: { k8s:io.kubernetes.pod.namespace: media, app.kubernetes.io/name: oauth2-proxy-sonarr }
+        - matchLabels: { k8s:io.kubernetes.pod.namespace: media, app.kubernetes.io/name: oauth2-proxy-radarr }
+        - matchLabels: { k8s:io.kubernetes.pod.namespace: media, app.kubernetes.io/name: oauth2-proxy-prowlarr }
+        - matchLabels: { k8s:io.kubernetes.pod.namespace: music, app.kubernetes.io/name: oauth2-proxy-lidarr }
+        - matchLabels: { k8s:io.kubernetes.pod.namespace: music, app.kubernetes.io/name: oauth2-proxy-qbittorrent }
+        - matchLabels: { k8s:io.kubernetes.pod.namespace: music, app.kubernetes.io/name: oauth2-proxy-slskd }
+        - matchLabels: { k8s:io.kubernetes.pod.namespace: fredy, app.kubernetes.io/name: oauth2-proxy-fredy }
+      toPorts: [{ ports: [{ port: "4180", protocol: TCP }] }]
+    - toEndpoints:
+        - matchLabels: { k8s:io.kubernetes.pod.namespace: music, app.kubernetes.io/name: aurral }
+      toPorts: [{ ports: [{ port: "3001", protocol: TCP }] }]
+    - toEndpoints:
+        - matchLabels: { k8s:io.kubernetes.pod.namespace: music, app.kubernetes.io/name: wall }
+        - matchLabels: { k8s:io.kubernetes.pod.namespace: ntfy, app.kubernetes.io/name: ntfy }
+      toPorts: [{ ports: [{ port: "8080", protocol: TCP }] }]
+    - toEndpoints:
+        - matchLabels: { k8s:io.kubernetes.pod.namespace: headlamp, app.kubernetes.io/name: headlamp }
+      toPorts: [{ ports: [{ port: "4466", protocol: TCP }] }]

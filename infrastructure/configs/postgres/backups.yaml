@@ -1,4 +1,4 @@
-# A base backup every night at 03:00 (WAL is archived continuously in between), and one
+# A base backup every Sunday at 03:00 (WAL is archived continuously in between), and one
 # right after the cluster is created.
 apiVersion: postgresql.cnpg.io/v1
 kind: ScheduledBackup
@@ -7,7 +7,10 @@ metadata:
   namespace: postgres
 spec:
   cluster: { name: main }
-  schedule: "0 0 3 * * *"         # seconds first
+  # Weekly base backup (Sunday 03:00, seconds first); the continuous WAL still gives any
+  # point in the 30 days. Daily ones filled the offsite R2 copy (7.3 of its free 10 GB).
+  # Name kept: renaming would delete the Backup objects it owns.
+  schedule: "0 0 3 * * 0"
   immediate: true
   backupOwnerReference: self
   method: plugin

@@ -75,7 +75,7 @@ spec:
   chart:
     spec:
       chart: teubby
-      version: "0.11.0" # image tags follow the chart's appVersion
+      version: "0.12.0" # image tags follow the chart's appVersion
       sourceRef:
         kind: HelmRepository
         name: teubby

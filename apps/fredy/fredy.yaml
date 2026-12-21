@@ -45,7 +45,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: fredy
-          image: ghcr.io/orangecoding/fredy:32.0.1@sha256:5d24c614d6645a0dfff9817fc37bb433ca7df2c764ed0de367e6759a21d3bdda
+          image: ghcr.io/orangecoding/fredy:32.3.0@sha256:8493e7c5d8cffc9294b2865344ee24c13a9aac3138c0c618806553272954eb54
           env:
             - { name: HOME, value: /home/node }   # not set when the entrypoint does not switch user
           ports:

@@ -81,7 +81,7 @@ spec:
             - { name: music, mountPath: /data }
       containers:
         - name: aurral
-          image: ghcr.io/lklynet/aurral:3.3.0@sha256:8804166fbf0131594d357c0474794d2428100dc9e5055d026bbc7c90e2343c32
+          image: ghcr.io/lklynet/aurral:3.5.2@sha256:3d00eb6d6d83842a39e511586b8bc292b46baabc1d55b2f998625e23354851ef
           env:
             - { name: TZ, value: Europe/Paris }
             - { name: FILE_BROWSE_ROOTS, value: "/data,/music" }   # folders the settings may point at; /music is refused without it

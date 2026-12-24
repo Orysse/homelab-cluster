@@ -44,7 +44,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: navidrome
-          image: ghcr.io/navidrome/navidrome:0.65.0
+          image: ghcr.io/navidrome/navidrome:0.66.0
           env:
             - { name: ND_MUSICFOLDER, value: /music }
             - { name: ND_DATAFOLDER, value: /data }

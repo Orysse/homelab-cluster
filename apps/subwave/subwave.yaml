@@ -41,7 +41,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: subwave
-          image: ghcr.io/perminder-klair/subwave-aio:1.35.0@sha256:3cf21896ce79fdd399a61c1a8b9e47ef58ac0df19201e22d7d39d8083501e97a
+          image: ghcr.io/perminder-klair/subwave-aio:1.39.0@sha256:79aad14b73053ef50c7fd5d9f644ccf3bee4fd79be1aa2277d5424390c077101
           ports:
             - { name: http, containerPort: 80 }
           env:

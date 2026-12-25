@@ -1,0 +1,19 @@
+# Komga: reached by the internal Gateway only (browser, phone on the tailnet); it calls nobody
+# (its release check and online metadata are not needed), so no egress at all.
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: komga
+  namespace: komga
+spec:
+  endpointSelector: {}
+  enableDefaultDeny: { ingress: true, egress: true }
+  ingress:
+    - fromEntities: [ingress]          # the Gateway (Cilium's Envoy)
+      toPorts: [{ ports: [{ port: "25600", protocol: TCP }] }]
+    - fromEndpoints:   # Gatus's health check, through the Gateway: Envoy checks the original client
+        - matchLabels: { k8s:io.kubernetes.pod.namespace: gatus, app.kubernetes.io/name: gatus }
+      toPorts: [{ ports: [{ port: "25600", protocol: TCP }] }]
+  egress:
+    - {}

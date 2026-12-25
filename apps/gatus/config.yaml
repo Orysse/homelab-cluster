@@ -131,6 +131,13 @@ endpoints:
     conditions:
       - "[STATUS] == 200"
 
+  - name: Komga
+    group: Médias
+    url: https://komga.int.${DOMAIN}/actuator/health
+    interval: 5m
+    conditions:
+      - "[STATUS] == 200"
+
   - name: Sonarr
     group: Médias
     url: https://sonarr.int.${DOMAIN}/

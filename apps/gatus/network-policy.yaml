@@ -62,5 +62,8 @@ spec:
         - matchLabels: { k8s:io.kubernetes.pod.namespace: ntfy, app.kubernetes.io/name: ntfy }
       toPorts: [{ ports: [{ port: "8080", protocol: TCP }] }]
     - toEndpoints:
+        - matchLabels: { k8s:io.kubernetes.pod.namespace: komga, app.kubernetes.io/name: komga }
+      toPorts: [{ ports: [{ port: "25600", protocol: TCP }] }]
+    - toEndpoints:
         - matchLabels: { k8s:io.kubernetes.pod.namespace: headlamp, app.kubernetes.io/name: headlamp }
       toPorts: [{ ports: [{ port: "4466", protocol: TCP }] }]

@@ -1,0 +1,130 @@
+# Komga: books (epub) and comics (cbz), komga.int.${DOMAIN}, LAN and VPN only. Read on Android with
+# Komelia, which logs in with a Komga account or API key: no oauth2-proxy in front, an app cannot
+# pass its login page. The first visitor creates the admin account: do it right after the deploy.
+# Two volumes, neither backed up: `config` (SQLite, accounts, reading progress) stays on class
+# `local` (D32); `books` is a small local volume for the trial, to be replaced by a NAS claim.
+# A library only sees books inside a folder: /books/<series>/<book>.epub.
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: config
+  namespace: komga
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: local
+  resources:
+    requests:
+      storage: 2Gi
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: books
+  namespace: komga
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: local
+  resources:
+    requests:
+      storage: 5Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: komga
+  namespace: komga
+spec:
+  replicas: 1
+  revisionHistoryLimit: 3
+  strategy: { type: Recreate }   # SQLite: never two pods on the same files
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: komga
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: komga
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: komga
+          image: gotson/komga:1.30.3
+          env:
+            - { name: TZ, value: Europe/Paris }
+            - { name: JAVA_TOOL_OPTIONS, value: "-Xmx512m" }   # heap; the rest of the limit is for the JVM and native image code
+          ports:
+            - { name: http, containerPort: 25600 }
+          startupProbe:
+            httpGet: { path: /actuator/health, port: http }
+            periodSeconds: 5
+            failureThreshold: 60
+          readinessProbe:
+            httpGet: { path: /actuator/health, port: http }
+          livenessProbe:
+            httpGet: { path: /actuator/health, port: http }
+            periodSeconds: 30
+            failureThreshold: 5
+          resources:
+            requests: { cpu: 20m, memory: 512Mi }      # guess, not measured: adjust after a week
+            limits: { memory: 1Gi }
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - { name: config, mountPath: /config }
+            - { name: books, mountPath: /books }
+            - { name: tmp, mountPath: /tmp }
+      volumes:
+        - name: config
+          persistentVolumeClaim: { claimName: config }
+        - name: books
+          persistentVolumeClaim: { claimName: books }
+        - name: tmp
+          emptyDir:
+            sizeLimit: 512Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: komga
+  namespace: komga
+spec:
+  selector:
+    app.kubernetes.io/name: komga
+  ports:
+    - { name: http, port: 80, targetPort: http }
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: komga
+  namespace: komga
+spec:
+  parentRefs:
+    - name: internal
+      namespace: gateway
+      sectionName: https
+  hostnames:
+    - komga.int.${DOMAIN}
+  rules:
+    - filters:
+        - type: ResponseHeaderModifier
+          responseHeaderModifier:
+            set:
+              - { name: Strict-Transport-Security, value: "max-age=31536000; includeSubDomains" }
+              - { name: X-Content-Type-Options, value: nosniff }
+              - { name: X-Frame-Options, value: SAMEORIGIN }   # the web epub reader uses iframes
+              - { name: Referrer-Policy, value: strict-origin-when-cross-origin }
+      backendRefs:
+        - name: komga
+          port: 80

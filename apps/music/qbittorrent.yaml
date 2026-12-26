@@ -179,7 +179,7 @@ spec:
             - { name: qbittorrent-conf, mountPath: /conf, readOnly: true }
       containers:
         - name: gluetun
-          image: ghcr.io/qdm12/gluetun:v3.41.3
+          image: ghcr.io/qdm12/gluetun:v3.41.4
           env:
             - { name: VPN_SERVICE_PROVIDER, value: airvpn }
             - { name: VPN_TYPE, value: wireguard }

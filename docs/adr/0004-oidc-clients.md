@@ -29,7 +29,7 @@ It **adopts** existing clients, matched by `clientID`, then by `name`. Adoption 
 a new secret.
 
 Risks: a young project, with code partly AI-written (the author says so). It supports only
-Pocket-ID `>=2.14 <3.0`: outside that range the operator exits and crash-loops, so
+Pocket-ID `>=3.0 <4.0`: outside that range the operator exits and crash-loops, so
 Renovate must not bump Pocket-ID to 3.x without the operator. It deploys Pocket-ID itself,
 so the Pocket-ID Deployment becomes a `PocketIDInstance`. (It can also adopt an existing
 Pocket-ID through `spec.external`; this ADR first said it could not.)
@@ -51,7 +51,7 @@ Pocket-ID through `spec.external`; this ADR first said it could not.)
   self-initialization (ADR 0005).
 - `admins` and `visitors` are `PocketIDUserGroup`s; clients list them in
   `allowedUserGroups`. Members and their passkeys stay managed by people, not by git.
-- Renovate holds Pocket-ID below 3.0 (`renovate.json`).
+- Renovate holds Pocket-ID below 4.0 (`renovate.json`).
 
 Fallback if the operator fails at cutover: Pocket-ID as a plain Deployment, clients created
 in the UI, credentials in `kv/apps/<ns>/oidc` (the v2 flow), or `spec.external` to keep the

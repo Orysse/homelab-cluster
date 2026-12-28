@@ -1,6 +1,7 @@
 # Pocket-ID: reached through the public Gateway only (every client, in or out of the
 # cluster, comes through auth.${DOMAIN}), by its operator (API) and by the metrics
-# collector; reaches DNS, its PostgreSQL and the SMTP server (invitations).
+# collector; reaches DNS, its PostgreSQL, the SMTP server (invitations) and GitHub (the
+# database upgrade tool, downloaded at the first start of a new major version).
 ---
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
@@ -30,3 +31,7 @@ spec:
       toPorts: [{ ports: [{ port: "5432", protocol: TCP }] }]
     - toEntities: [world]
       toPorts: [{ ports: [{ port: "587", protocol: TCP }] }]
+    - toFQDNs:
+        - matchName: github.com
+        - matchPattern: "*.githubusercontent.com"
+      toPorts: [{ ports: [{ port: "443", protocol: TCP }] }]

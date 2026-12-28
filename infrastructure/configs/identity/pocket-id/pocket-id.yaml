@@ -19,7 +19,7 @@ metadata:
   name: pocket-id
   namespace: pocket-id
 spec:
-  image: ghcr.io/pocket-id/pocket-id:v2.18.0-distroless
+  image: ghcr.io/pocket-id/pocket-id:v3.5.0
   appUrl: https://auth.${DOMAIN}
   encryptionKey:
     valueFrom:
@@ -53,11 +53,10 @@ spec:
       valueFrom:
         secretKeyRef: { name: pocket-id, key: SMTP_PASSWORD }
   emailNotifications:
-    oneTimeAccessAsAdmin: true    # invitations and login links sent by an admin
     # No login code by email for anyone who asks: it made an admin account only as safe as its
     # mailbox (passkeys only; a lost passkey is replaced through an admin's login link).
-    oneTimeAccessAsUnauthenticated: false
-    loginNotification: true
+    loginCodes: disabled
+  uiConfigDisabled: true          # settings are here, not in the UI
   analyticsDisabled: true
   versionCheckDisabled: true      # Renovate handles updates
   metrics:

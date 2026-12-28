@@ -34,6 +34,9 @@ spec:
     metadata:
       labels:
         app.kubernetes.io/name: radarr
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "9707"
     spec:
       automountServiceAccountToken: false
       enableServiceLinks: false
@@ -80,6 +83,27 @@ spec:
           volumeMounts:
             - { name: config, mountPath: /config }
             - { name: data, mountPath: /data }
+        # Prometheus metrics of the app next to it (dashboards "Musique" and "Vidéo").
+        - name: exportarr
+          image: ghcr.io/onedr0p/exportarr:v2.3.0
+          args: [radarr]
+          env:
+            - { name: PORT, value: "9707" }
+            - { name: URL, value: "http://localhost:7878" }
+            - name: API_KEY
+              valueFrom:
+                secretKeyRef: { name: arr-keys, key: Radarr__Auth__ApiKey }
+          ports:
+            - { name: metrics, containerPort: 9707 }
+          resources:
+            requests: { cpu: 5m, memory: 32Mi }
+            limits: { memory: 96Mi }
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 65534
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: ["ALL"] }
       volumes:
         - name: config
           persistentVolumeClaim:
@@ -153,6 +177,9 @@ spec:
     metadata:
       labels:
         app.kubernetes.io/name: sonarr
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "9707"
     spec:
       automountServiceAccountToken: false
       enableServiceLinks: false
@@ -199,6 +226,27 @@ spec:
           volumeMounts:
             - { name: config, mountPath: /config }
             - { name: data, mountPath: /data }
+        # Prometheus metrics of the app next to it (dashboards "Musique" and "Vidéo").
+        - name: exportarr
+          image: ghcr.io/onedr0p/exportarr:v2.3.0
+          args: [sonarr]
+          env:
+            - { name: PORT, value: "9707" }
+            - { name: URL, value: "http://localhost:8989" }
+            - name: API_KEY
+              valueFrom:
+                secretKeyRef: { name: arr-keys, key: Sonarr__Auth__ApiKey }
+          ports:
+            - { name: metrics, containerPort: 9707 }
+          resources:
+            requests: { cpu: 5m, memory: 32Mi }
+            limits: { memory: 96Mi }
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 65534
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: ["ALL"] }
       volumes:
         - name: config
           persistentVolumeClaim:

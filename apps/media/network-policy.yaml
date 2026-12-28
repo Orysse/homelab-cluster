@@ -305,3 +305,16 @@ spec:
     - toEndpoints:
         - matchLabels: { app.kubernetes.io/name: seerr }
       toPorts: [{ ports: [{ port: "5055", protocol: TCP }] }]
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: metrics
+  namespace: media
+spec:
+  endpointSelector:
+    matchExpressions: [{ key: app.kubernetes.io/name, operator: In, values: [radarr, sonarr, prowlarr] }]
+  ingress:
+    - fromEndpoints:   # metrics
+        - matchLabels: { k8s:io.kubernetes.pod.namespace: monitoring, app.kubernetes.io/name: otel-collector }
+      toPorts: [{ ports: [{ port: "9707", protocol: TCP }] }]

@@ -379,3 +379,42 @@ spec:
     - toEndpoints:
         - matchLabels: { app.kubernetes.io/name: navidrome }
       toPorts: [{ ports: [{ port: "4533", protocol: TCP }] }]
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: metrics-lidarr
+  namespace: music
+spec:
+  endpointSelector:
+    matchExpressions: [{ key: app.kubernetes.io/name, operator: In, values: [lidarr] }]
+  ingress:
+    - fromEndpoints:   # metrics
+        - matchLabels: { k8s:io.kubernetes.pod.namespace: monitoring, app.kubernetes.io/name: otel-collector }
+      toPorts: [{ ports: [{ port: "9707", protocol: TCP }] }]
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: metrics-navidrome
+  namespace: music
+spec:
+  endpointSelector:
+    matchExpressions: [{ key: app.kubernetes.io/name, operator: In, values: [navidrome] }]
+  ingress:
+    - fromEndpoints:   # metrics
+        - matchLabels: { k8s:io.kubernetes.pod.namespace: monitoring, app.kubernetes.io/name: otel-collector }
+      toPorts: [{ ports: [{ port: "4533", protocol: TCP }] }]
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: metrics-slskd
+  namespace: music
+spec:
+  endpointSelector:
+    matchExpressions: [{ key: app.kubernetes.io/name, operator: In, values: [qbittorrent] }]
+  ingress:
+    - fromEndpoints:   # metrics
+        - matchLabels: { k8s:io.kubernetes.pod.namespace: monitoring, app.kubernetes.io/name: otel-collector }
+      toPorts: [{ ports: [{ port: "5030", protocol: TCP }] }]

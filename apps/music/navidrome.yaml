@@ -33,6 +33,9 @@ spec:
     metadata:
       labels:
         app.kubernetes.io/name: navidrome
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "4533"
     spec:
       automountServiceAccountToken: false
       enableServiceLinks: false
@@ -50,6 +53,7 @@ spec:
             - { name: ND_DATAFOLDER, value: /data }
             - { name: ND_SCANSCHEDULE, value: "@every 1h" }
             - { name: ND_LOGLEVEL, value: info }
+            - { name: ND_PROMETHEUS_ENABLED, value: "true" }   # /metrics, for the "Musique" dashboard
             - { name: ND_ENABLEGRAVATAR, value: "false" }
             - { name: ND_ENABLEINSIGHTSCOLLECTOR, value: "false" }
             # Transcoding is the one thing that can eat kube-0: a few at a time, and stop ffmpeg when the client leaves.

@@ -19,6 +19,8 @@ configMapGenerator:
       - dashboards/network.json
       - dashboards/electricity.json
       - dashboards/vulnerabilities.json
+      - dashboards/music.json
+      - dashboards/video.json
     options:
       disableNameSuffixHash: true
       annotations:

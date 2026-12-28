@@ -136,6 +136,9 @@ spec:
     metadata:
       labels:
         app.kubernetes.io/name: qbittorrent
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "5030"
     spec:
       automountServiceAccountToken: false
       enableServiceLinks: false
@@ -179,7 +182,7 @@ spec:
             - { name: qbittorrent-conf, mountPath: /conf, readOnly: true }
       containers:
         - name: gluetun
-          image: ghcr.io/qdm12/gluetun:v3.41.3
+          image: ghcr.io/qdm12/gluetun:v3.41.4
           env:
             - { name: VPN_SERVICE_PROVIDER, value: airvpn }
             - { name: VPN_TYPE, value: wireguard }
@@ -239,6 +242,8 @@ spec:
             - { name: SLSKD_HTTP_PORT, value: "5030" }
             - { name: SLSKD_NO_HTTPS, value: "true" }         # TLS ends at the gateway
             - { name: SLSKD_NO_VERSION_CHECK, value: "true" }
+            - { name: SLSKD_METRICS, value: "true" }          # /metrics, for the "Musique" dashboard
+            - { name: SLSKD_METRICS_NO_AUTH, value: "true" }  # the network policy lets only the collector in
             - { name: SLSKD_NO_AUTH, value: "true" }          # the login is Pocket-ID's (header)
             - { name: SLSKD_SHARED_DIR, value: /data/library }   # sharing is the norm on Soulseek
             - { name: SLSKD_DOWNLOADS_DIR, value: /data/downloads/slskd }

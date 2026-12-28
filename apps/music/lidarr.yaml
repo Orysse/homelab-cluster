@@ -31,6 +31,9 @@ spec:
     metadata:
       labels:
         app.kubernetes.io/name: lidarr
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "9707"
     spec:
       automountServiceAccountToken: false
       enableServiceLinks: false
@@ -77,6 +80,27 @@ spec:
           volumeMounts:
             - { name: config, mountPath: /config }
             - { name: music, mountPath: /data }
+        # Prometheus metrics of the app next to it (dashboards "Musique" and "Vidéo").
+        - name: exportarr
+          image: ghcr.io/onedr0p/exportarr:v2.3.0
+          args: [lidarr]
+          env:
+            - { name: PORT, value: "9707" }
+            - { name: URL, value: "http://localhost:8686" }
+            - name: API_KEY
+              valueFrom:
+                secretKeyRef: { name: beets-lidarr, key: api_key }
+          ports:
+            - { name: metrics, containerPort: 9707 }
+          resources:
+            requests: { cpu: 5m, memory: 32Mi }
+            limits: { memory: 96Mi }
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 65534
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: ["ALL"] }
       volumes:
         - name: config
           persistentVolumeClaim:

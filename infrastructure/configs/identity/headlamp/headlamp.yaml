@@ -29,8 +29,8 @@ metadata:
 spec:
   name: Headlamp
   logo:
-    logoUrl: https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/png/headlamp-dark.png
-    darkLogoUrl: https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/png/headlamp.png
+    logoUrl: https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/png/headlamp.png
+    darkLogoUrl: https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/png/headlamp-dark.png
   clientID: da937e7f-357b-4310-831e-d09dfe89aa8c
   pkceEnabled: true
   callbackUrls: ["https://k8s.int.${DOMAIN}/oidc-callback"]

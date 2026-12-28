@@ -28,6 +28,7 @@ spec:
   name: Fredy
   logo:
     logoUrl: https://raw.githubusercontent.com/orangecoding/fredy/master/doc/logo.png
+    darkLogoUrl: https://raw.githubusercontent.com/orangecoding/fredy/master/doc/logo_white.png
   callbackUrls: ["https://fredy.int.${DOMAIN}/oauth2/callback"]
   pkceEnabled: true
   allowedUserGroups:

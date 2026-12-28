@@ -25,6 +25,9 @@ metadata:
   name: oauth2-proxy-fredy
   namespace: fredy
 spec:
+  name: Fredy
+  logo:
+    logoUrl: https://raw.githubusercontent.com/orangecoding/fredy/master/doc/logo.png
   callbackUrls: ["https://fredy.int.${DOMAIN}/oauth2/callback"]
   pkceEnabled: true
   allowedUserGroups:

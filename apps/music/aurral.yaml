@@ -33,6 +33,9 @@ metadata:
   name: aurral
   namespace: music
 spec:
+  name: Aurral
+  logo:
+    logoUrl: https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/png/aurral.png
   callbackUrls: ["https://aurral.int.${DOMAIN}/sso/callback"]
   pkceEnabled: false   # Aurral's docs do not say it sends PKCE; it authenticates with the client secret
   allowedUserGroups:

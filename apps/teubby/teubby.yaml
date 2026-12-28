@@ -42,6 +42,7 @@ metadata:
   name: teubby
   namespace: teubby
 spec:
+  name: Teubby
   callbackUrls: ["https://teubby.${DOMAIN}/auth/callback"]
   pkceEnabled: true
   allowedUserGroups:

@@ -11,6 +11,9 @@ metadata:
   name: grafana
   namespace: monitoring
 spec:
+  name: Grafana
+  logo:
+    logoUrl: https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/png/grafana.png
   callbackUrls: ["https://grafana.int.${DOMAIN}/login/generic_oauth"]
   pkceEnabled: true
   allowedUserGroups:

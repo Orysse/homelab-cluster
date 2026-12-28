@@ -29,6 +29,9 @@ metadata:
   name: oauth2-proxy-radarr
   namespace: media
 spec:
+  name: Radarr
+  logo:
+    logoUrl: https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/png/radarr.png
   callbackUrls: ["https://radarr.int.${DOMAIN}/oauth2/callback"]
   pkceEnabled: true
   allowedUserGroups:
@@ -145,6 +148,9 @@ metadata:
   name: oauth2-proxy-sonarr
   namespace: media
 spec:
+  name: Sonarr
+  logo:
+    logoUrl: https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/png/sonarr.png
   callbackUrls: ["https://sonarr.int.${DOMAIN}/oauth2/callback"]
   pkceEnabled: true
   allowedUserGroups:
@@ -261,6 +267,9 @@ metadata:
   name: oauth2-proxy-prowlarr
   namespace: media
 spec:
+  name: Prowlarr
+  logo:
+    logoUrl: https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/png/prowlarr.png
   callbackUrls: ["https://prowlarr.int.${DOMAIN}/oauth2/callback"]
   pkceEnabled: true
   allowedUserGroups:
@@ -378,6 +387,9 @@ metadata:
   name: oauth2-proxy-seerr
   namespace: media
 spec:
+  name: Seerr
+  logo:
+    logoUrl: https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/png/seerr.png
   callbackUrls: ["https://seerr.${DOMAIN}/oauth2/callback"]
   pkceEnabled: true
   allowedUserGroups:

@@ -25,6 +25,10 @@ metadata:
   name: oauth2-proxy
   namespace: oauth2-proxy
 spec:
+  name: Hubble
+  logo:
+    logoUrl: https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/png/cilium.png
+    darkLogoUrl: https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/png/cilium-light.png
   callbackUrls: ["https://hubble.int.${DOMAIN}/oauth2/callback"]
   pkceEnabled: true
   allowedUserGroups:

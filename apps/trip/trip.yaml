@@ -21,6 +21,9 @@ metadata:
   name: trip
   namespace: trip
 spec:
+  name: TREK
+  logo:
+    logoUrl: https://raw.githubusercontent.com/mauriceboe/TREK/main/client/assets/icon-only.png
   callbackUrls: ["https://trip.${DOMAIN}/api/auth/oidc/callback"]
   pkceEnabled: true
   allowedUserGroups:

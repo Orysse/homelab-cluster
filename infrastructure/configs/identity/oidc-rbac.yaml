@@ -52,6 +52,9 @@ metadata:
   name: kubernetes
   namespace: pocket-id
 spec:
+  name: Kubernetes
+  logo:
+    logoUrl: https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/png/kubernetes.png
   clientID: 46031658-1b1a-4d3b-8bfa-82dfaf67d4c4
   isPublic: true
   pkceEnabled: true

@@ -10,43 +10,35 @@
   "schemaVersion": 39,
   "editable": false,
   "graphTooltip": 1,
-  "refresh": "5m",
+  "refresh": "1m",
   "time": {
     "from": "now-30d",
     "to": "now"
   },
   "panels": [
     {
-      "type": "row",
-      "title": "Images en cours d'exécution (scan Trivy quotidien)",
-      "collapsed": false,
-      "gridPos": {
-        "x": 0,
-        "y": 0,
-        "w": 24,
-        "h": 1
-      },
-      "panels": []
-    },
-    {
       "type": "stat",
       "title": "Critiques corrigeables",
-      "description": "CVE critiques pour lesquelles une version corrigée existe : mettre à jour l'image.",
+      "description": "Une version corrigée existe : mettre à jour l'image.",
       "datasource": {
         "type": "prometheus",
         "uid": "victoriametrics"
       },
       "gridPos": {
         "x": 0,
-        "y": 1,
-        "w": 4,
-        "h": 4
+        "y": 0,
+        "w": 6,
+        "h": 5
       },
+      "transparent": true,
       "options": {
-        "colorMode": "background_solid",
+        "colorMode": "value",
         "graphMode": "none",
         "textMode": "value",
-        "justifyMode": "center",
+        "justifyMode": "auto",
+        "text": {
+          "valueSize": 64
+        },
         "reduceOptions": {
           "calcs": [
             "lastNotNull"
@@ -56,11 +48,27 @@
       },
       "fieldConfig": {
         "defaults": {
-          "unit": "none",
-          "decimals": 0,
+          "unit": "locale",
+          "noValue": "–",
           "color": {
-            "mode": "fixed",
-            "fixedColor": "#e2135f"
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": null
+              },
+              {
+                "color": "#fbb315",
+                "value": 1
+              },
+              {
+                "color": "#dc3c3d",
+                "value": 1
+              }
+            ]
           }
         },
         "overrides": []
@@ -80,56 +88,6 @@
     },
     {
       "type": "stat",
-      "title": "Critiques",
-      "description": "Toutes les CVE critiques, corrigées en amont ou non.",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "victoriametrics"
-      },
-      "gridPos": {
-        "x": 4,
-        "y": 1,
-        "w": 4,
-        "h": 4
-      },
-      "options": {
-        "colorMode": "background_solid",
-        "graphMode": "none",
-        "textMode": "value",
-        "justifyMode": "center",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "values": false
-        }
-      },
-      "fieldConfig": {
-        "defaults": {
-          "unit": "none",
-          "decimals": 0,
-          "color": {
-            "mode": "fixed",
-            "fixedColor": "#ff4fb0"
-          }
-        },
-        "overrides": []
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "datasource": {
-            "type": "prometheus",
-            "uid": "victoriametrics"
-          },
-          "expr": "sum(max by (image) (trivy_image_vulnerabilities{severity=\"CRITICAL\"}))",
-          "instant": true,
-          "range": false
-        }
-      ]
-    },
-    {
-      "type": "stat",
       "title": "Hautes corrigeables",
       "description": "CVE hautes avec une version corrigée.",
       "datasource": {
@@ -137,16 +95,20 @@
         "uid": "victoriametrics"
       },
       "gridPos": {
-        "x": 8,
-        "y": 1,
+        "x": 6,
+        "y": 0,
         "w": 4,
-        "h": 4
+        "h": 5
       },
+      "transparent": true,
       "options": {
-        "colorMode": "background_solid",
+        "colorMode": "none",
         "graphMode": "none",
         "textMode": "value",
-        "justifyMode": "center",
+        "justifyMode": "auto",
+        "text": {
+          "valueSize": 34
+        },
         "reduceOptions": {
           "calcs": [
             "lastNotNull"
@@ -156,11 +118,11 @@
       },
       "fieldConfig": {
         "defaults": {
-          "unit": "none",
-          "decimals": 0,
+          "unit": "locale",
+          "noValue": "–",
           "color": {
             "mode": "fixed",
-            "fixedColor": "#ff7a1a"
+            "fixedColor": "text"
           }
         },
         "overrides": []
@@ -180,23 +142,27 @@
     },
     {
       "type": "stat",
-      "title": "Images scannées",
-      "description": "Images distinctes en cours d'exécution dans le cluster.",
+      "title": "Critiques, toutes",
+      "description": "Corrigées en amont ou non.",
       "datasource": {
         "type": "prometheus",
         "uid": "victoriametrics"
       },
       "gridPos": {
-        "x": 12,
-        "y": 1,
+        "x": 10,
+        "y": 0,
         "w": 4,
-        "h": 4
+        "h": 5
       },
+      "transparent": true,
       "options": {
-        "colorMode": "background_solid",
+        "colorMode": "none",
         "graphMode": "none",
         "textMode": "value",
-        "justifyMode": "center",
+        "justifyMode": "auto",
+        "text": {
+          "valueSize": 34
+        },
         "reduceOptions": {
           "calcs": [
             "lastNotNull"
@@ -206,11 +172,11 @@
       },
       "fieldConfig": {
         "defaults": {
-          "unit": "none",
-          "decimals": 0,
+          "unit": "locale",
+          "noValue": "–",
           "color": {
             "mode": "fixed",
-            "fixedColor": "#18b39b"
+            "fixedColor": "text"
           }
         },
         "overrides": []
@@ -222,7 +188,7 @@
             "type": "prometheus",
             "uid": "victoriametrics"
           },
-          "expr": "count(max by (image) (trivy_image_scan_success))",
+          "expr": "sum(max by (image) (trivy_image_vulnerabilities{severity=\"CRITICAL\"}))",
           "instant": true,
           "range": false
         }
@@ -237,16 +203,20 @@
         "uid": "victoriametrics"
       },
       "gridPos": {
-        "x": 16,
-        "y": 1,
-        "w": 4,
-        "h": 4
+        "x": 14,
+        "y": 0,
+        "w": 5,
+        "h": 5
       },
+      "transparent": true,
       "options": {
-        "colorMode": "background_solid",
+        "colorMode": "value",
         "graphMode": "none",
         "textMode": "value",
-        "justifyMode": "center",
+        "justifyMode": "auto",
+        "text": {
+          "valueSize": 34
+        },
         "reduceOptions": {
           "calcs": [
             "lastNotNull"
@@ -257,10 +227,26 @@
       "fieldConfig": {
         "defaults": {
           "unit": "none",
-          "decimals": 0,
+          "noValue": "–",
           "color": {
-            "mode": "fixed",
-            "fixedColor": "#7b2ff7"
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": null
+              },
+              {
+                "color": "#fbb315",
+                "value": 1
+              },
+              {
+                "color": "#dc3c3d",
+                "value": 5
+              }
+            ]
           }
         },
         "overrides": []
@@ -281,22 +267,26 @@
     {
       "type": "stat",
       "title": "Dernier scan",
-      "description": "Le scan tourne chaque nuit vers 04:30.",
+      "description": "Chaque nuit vers 04:30. Ambre après 36 h.",
       "datasource": {
         "type": "prometheus",
         "uid": "victoriametrics"
       },
       "gridPos": {
-        "x": 20,
-        "y": 1,
-        "w": 4,
-        "h": 4
+        "x": 19,
+        "y": 0,
+        "w": 5,
+        "h": 5
       },
+      "transparent": true,
       "options": {
-        "colorMode": "background_solid",
+        "colorMode": "value",
         "graphMode": "none",
         "textMode": "value",
-        "justifyMode": "center",
+        "justifyMode": "auto",
+        "text": {
+          "valueSize": 26
+        },
         "reduceOptions": {
           "calcs": [
             "lastNotNull"
@@ -307,10 +297,26 @@
       "fieldConfig": {
         "defaults": {
           "unit": "dtdurations",
-          "decimals": 0,
+          "noValue": "–",
           "color": {
-            "mode": "fixed",
-            "fixedColor": "#18b3e0"
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": null
+              },
+              {
+                "color": "#fbb315",
+                "value": 129600
+              },
+              {
+                "color": "#dc3c3d",
+                "value": 259200
+              }
+            ]
           }
         },
         "overrides": []
@@ -329,8 +335,9 @@
       ]
     },
     {
-      "type": "table",
-      "title": "Par image",
+      "type": "timeseries",
+      "title": "Corrigeables, par gravité",
+      "description": "",
       "datasource": {
         "type": "prometheus",
         "uid": "victoriametrics"
@@ -339,7 +346,129 @@
         "x": 0,
         "y": 5,
         "w": 24,
-        "h": 14
+        "h": 8
+      },
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "locale",
+          "min": 0,
+          "noValue": "Pas encore de données",
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "showPoints": "never",
+            "spanNulls": 180000,
+            "axisBorderShow": false,
+            "lineInterpolation": "stepAfter"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "A"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#dc3c3d"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "B"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#fbb315"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "C"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#8b8f98"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "victoriametrics"
+          },
+          "expr": "sum(max by (image) (trivy_image_vulnerabilities_fixable{severity=\"CRITICAL\"}))",
+          "legendFormat": "Critiques",
+          "range": true,
+          "instant": false
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "victoriametrics"
+          },
+          "expr": "sum(max by (image) (trivy_image_vulnerabilities_fixable{severity=\"HIGH\"}))",
+          "legendFormat": "Hautes",
+          "range": true,
+          "instant": false
+        },
+        {
+          "refId": "C",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "victoriametrics"
+          },
+          "expr": "sum(max by (image) (trivy_image_vulnerabilities_fixable{severity=\"MEDIUM\"}))",
+          "legendFormat": "Moyennes",
+          "range": true,
+          "instant": false
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Par image",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "victoriametrics"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 13,
+        "w": 24,
+        "h": 18
       },
       "options": {
         "showHeader": true,
@@ -366,26 +495,9 @@
             },
             "properties": [
               {
-                "id": "custom.cellOptions",
-                "value": {
-                  "type": "color-text"
-                }
+                "id": "custom.width",
+                "value": 210
               },
-              {
-                "id": "color",
-                "value": {
-                  "mode": "fixed",
-                  "fixedColor": "#e2135f"
-                }
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Critiques"
-            },
-            "properties": [
               {
                 "id": "custom.cellOptions",
                 "value": {
@@ -395,50 +507,23 @@
               {
                 "id": "color",
                 "value": {
-                  "mode": "fixed",
-                  "fixedColor": "#ff4fb0"
-                }
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Hautes corrigeables"
-            },
-            "properties": [
-              {
-                "id": "custom.cellOptions",
-                "value": {
-                  "type": "color-text"
+                  "mode": "thresholds"
                 }
               },
               {
-                "id": "color",
+                "id": "thresholds",
                 "value": {
-                  "mode": "fixed",
-                  "fixedColor": "#ff7a1a"
-                }
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Hautes"
-            },
-            "properties": [
-              {
-                "id": "custom.cellOptions",
-                "value": {
-                  "type": "color-text"
-                }
-              },
-              {
-                "id": "color",
-                "value": {
-                  "mode": "fixed",
-                  "fixedColor": "#ffcf5a"
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "text",
+                      "value": null
+                    },
+                    {
+                      "color": "#dc3c3d",
+                      "value": 1
+                    }
+                  ]
                 }
               }
             ]
@@ -451,7 +536,11 @@
             "properties": [
               {
                 "id": "custom.width",
-                "value": 520
+                "value": 560
+              },
+              {
+                "id": "displayName",
+                "value": "Image"
               }
             ]
           }
@@ -541,111 +630,6 @@
               "Value #E": 5
             }
           }
-        }
-      ]
-    },
-    {
-      "type": "row",
-      "title": "Évolution",
-      "collapsed": false,
-      "gridPos": {
-        "x": 0,
-        "y": 19,
-        "w": 24,
-        "h": 1
-      },
-      "panels": []
-    },
-    {
-      "type": "timeseries",
-      "title": "Vulnérabilités corrigeables, par gravité",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "victoriametrics"
-      },
-      "gridPos": {
-        "x": 0,
-        "y": 20,
-        "w": 24,
-        "h": 9
-      },
-      "options": {
-        "legend": {
-          "displayMode": "list",
-          "placement": "bottom"
-        },
-        "tooltip": {
-          "mode": "multi"
-        }
-      },
-      "fieldConfig": {
-        "defaults": {
-          "min": 0,
-          "custom": {
-            "lineWidth": 2,
-            "fillOpacity": 10,
-            "lineInterpolation": "stepAfter"
-          }
-        },
-        "overrides": [
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "CRITICAL"
-            },
-            "properties": [
-              {
-                "id": "color",
-                "value": {
-                  "mode": "fixed",
-                  "fixedColor": "#e2135f"
-                }
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "HIGH"
-            },
-            "properties": [
-              {
-                "id": "color",
-                "value": {
-                  "mode": "fixed",
-                  "fixedColor": "#ff7a1a"
-                }
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "MEDIUM"
-            },
-            "properties": [
-              {
-                "id": "color",
-                "value": {
-                  "mode": "fixed",
-                  "fixedColor": "#ffcf5a"
-                }
-              }
-            ]
-          }
-        ]
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "datasource": {
-            "type": "prometheus",
-            "uid": "victoriametrics"
-          },
-          "legendFormat": "{{severity}}",
-          "range": true,
-          "instant": false,
-          "expr": "sum by (severity) (max by (image, severity) (trivy_image_vulnerabilities_fixable{severity=~\"CRITICAL|HIGH|MEDIUM\"}))"
         }
       ]
     }

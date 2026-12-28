@@ -16,36 +16,28 @@
   },
   "panels": [
     {
-      "type": "row",
-      "title": "Films et séries",
-      "collapsed": false,
-      "gridPos": {
-        "x": 0,
-        "y": 0,
-        "w": 24,
-        "h": 1
-      },
-      "panels": []
-    },
-    {
       "type": "stat",
       "title": "Films",
-      "description": "Films présents sur le NAS.",
+      "description": "Présents sur le NAS.",
       "datasource": {
         "type": "prometheus",
         "uid": "victoriametrics"
       },
       "gridPos": {
         "x": 0,
-        "y": 1,
-        "w": 4,
-        "h": 4
+        "y": 0,
+        "w": 6,
+        "h": 5
       },
+      "transparent": true,
       "options": {
-        "colorMode": "background_solid",
-        "graphMode": "area",
+        "colorMode": "none",
+        "graphMode": "none",
         "textMode": "value",
-        "justifyMode": "center",
+        "justifyMode": "auto",
+        "text": {
+          "valueSize": 64
+        },
         "reduceOptions": {
           "calcs": [
             "lastNotNull"
@@ -55,10 +47,11 @@
       },
       "fieldConfig": {
         "defaults": {
-          "unit": "none",
+          "unit": "locale",
+          "noValue": "–",
           "color": {
             "mode": "fixed",
-            "fixedColor": "#18b3e0"
+            "fixedColor": "text"
           }
         },
         "overrides": []
@@ -71,128 +64,34 @@
             "uid": "victoriametrics"
           },
           "expr": "max(radarr_movie_downloaded_total)",
-          "instant": false,
-          "range": true
-        }
-      ]
-    },
-    {
-      "type": "stat",
-      "title": "Films manquants",
-      "description": "Suivis dans Radarr, sans fichier.",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "victoriametrics"
-      },
-      "gridPos": {
-        "x": 4,
-        "y": 1,
-        "w": 4,
-        "h": 4
-      },
-      "options": {
-        "colorMode": "background_solid",
-        "graphMode": "area",
-        "textMode": "value",
-        "justifyMode": "center",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "values": false
-        }
-      },
-      "fieldConfig": {
-        "defaults": {
-          "unit": "none",
-          "color": {
-            "mode": "fixed",
-            "fixedColor": "#ff7a1a"
-          }
-        },
-        "overrides": []
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "datasource": {
-            "type": "prometheus",
-            "uid": "victoriametrics"
-          },
-          "expr": "max(radarr_movie_missing_total)",
-          "instant": false,
-          "range": true
-        }
-      ]
-    },
-    {
-      "type": "stat",
-      "title": "Séries",
-      "description": "Séries suivies dans Sonarr.",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "victoriametrics"
-      },
-      "gridPos": {
-        "x": 8,
-        "y": 1,
-        "w": 4,
-        "h": 4
-      },
-      "options": {
-        "colorMode": "background_solid",
-        "graphMode": "area",
-        "textMode": "value",
-        "justifyMode": "center",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "values": false
-        }
-      },
-      "fieldConfig": {
-        "defaults": {
-          "unit": "none",
-          "color": {
-            "mode": "fixed",
-            "fixedColor": "#7b2ff7"
-          }
-        },
-        "overrides": []
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "datasource": {
-            "type": "prometheus",
-            "uid": "victoriametrics"
-          },
-          "expr": "max(sonarr_series_total)",
-          "instant": false,
-          "range": true
+          "instant": true,
+          "range": false
         }
       ]
     },
     {
       "type": "stat",
       "title": "Épisodes",
-      "description": "Épisodes présents sur le NAS.",
+      "description": "Présents sur le NAS.",
       "datasource": {
         "type": "prometheus",
         "uid": "victoriametrics"
       },
       "gridPos": {
-        "x": 12,
-        "y": 1,
+        "x": 6,
+        "y": 0,
         "w": 4,
-        "h": 4
+        "h": 5
       },
+      "transparent": true,
       "options": {
-        "colorMode": "background_solid",
-        "graphMode": "area",
+        "colorMode": "none",
+        "graphMode": "none",
         "textMode": "value",
-        "justifyMode": "center",
+        "justifyMode": "auto",
+        "text": {
+          "valueSize": 34
+        },
         "reduceOptions": {
           "calcs": [
             "lastNotNull"
@@ -202,10 +101,11 @@
       },
       "fieldConfig": {
         "defaults": {
-          "unit": "none",
+          "unit": "locale",
+          "noValue": "–",
           "color": {
             "mode": "fixed",
-            "fixedColor": "#18b39b"
+            "fixedColor": "text"
           }
         },
         "overrides": []
@@ -218,8 +118,62 @@
             "uid": "victoriametrics"
           },
           "expr": "max(sonarr_episode_downloaded_total)",
-          "instant": false,
-          "range": true
+          "instant": true,
+          "range": false
+        }
+      ]
+    },
+    {
+      "type": "stat",
+      "title": "Films manquants",
+      "description": "Suivis dans Radarr, sans fichier.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "victoriametrics"
+      },
+      "gridPos": {
+        "x": 10,
+        "y": 0,
+        "w": 4,
+        "h": 5
+      },
+      "transparent": true,
+      "options": {
+        "colorMode": "none",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "auto",
+        "text": {
+          "valueSize": 34
+        },
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "locale",
+          "noValue": "–",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "text"
+          }
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "victoriametrics"
+          },
+          "expr": "max(radarr_movie_missing_total)",
+          "instant": true,
+          "range": false
         }
       ]
     },
@@ -232,16 +186,20 @@
         "uid": "victoriametrics"
       },
       "gridPos": {
-        "x": 16,
-        "y": 1,
+        "x": 14,
+        "y": 0,
         "w": 4,
-        "h": 4
+        "h": 5
       },
+      "transparent": true,
       "options": {
-        "colorMode": "background_solid",
-        "graphMode": "area",
+        "colorMode": "none",
+        "graphMode": "none",
         "textMode": "value",
-        "justifyMode": "center",
+        "justifyMode": "auto",
+        "text": {
+          "valueSize": 34
+        },
         "reduceOptions": {
           "calcs": [
             "lastNotNull"
@@ -251,10 +209,11 @@
       },
       "fieldConfig": {
         "defaults": {
-          "unit": "none",
+          "unit": "locale",
+          "noValue": "–",
           "color": {
             "mode": "fixed",
-            "fixedColor": "#ff7a1a"
+            "fixedColor": "text"
           }
         },
         "overrides": []
@@ -267,30 +226,37 @@
             "uid": "victoriametrics"
           },
           "expr": "max(sonarr_episode_missing_total)",
-          "instant": false,
-          "range": true
+          "instant": true,
+          "range": false
         }
       ]
     },
     {
-      "type": "stat",
-      "title": "Libre sur le NAS",
-      "description": "NAS vidéo, à travers le tailnet.",
+      "type": "bargauge",
+      "title": "NAS occupé",
+      "description": "NAS vidéo, à travers le tailnet. Ambre à 85 %, rouge à 95 %.",
       "datasource": {
         "type": "prometheus",
         "uid": "victoriametrics"
       },
       "gridPos": {
-        "x": 20,
-        "y": 1,
-        "w": 4,
-        "h": 4
+        "x": 18,
+        "y": 0,
+        "w": 6,
+        "h": 5
       },
+      "transparent": true,
       "options": {
-        "colorMode": "background_solid",
-        "graphMode": "area",
-        "textMode": "value",
-        "justifyMode": "center",
+        "orientation": "horizontal",
+        "displayMode": "basic",
+        "showUnfilled": true,
+        "valueMode": "text",
+        "sizing": "manual",
+        "minVizHeight": 14,
+        "maxVizHeight": 18,
+        "text": {
+          "valueSize": 22
+        },
         "reduceOptions": {
           "calcs": [
             "lastNotNull"
@@ -300,10 +266,30 @@
       },
       "fieldConfig": {
         "defaults": {
-          "unit": "bytes",
+          "unit": "percentunit",
+          "decimals": 0,
+          "min": 0,
+          "max": 1,
+          "noValue": "–",
           "color": {
-            "mode": "fixed",
-            "fixedColor": "#18b39b"
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#338ced",
+                "value": null
+              },
+              {
+                "color": "#fbb315",
+                "value": 0.85
+              },
+              {
+                "color": "#dc3c3d",
+                "value": 0.95
+              }
+            ]
           }
         },
         "overrides": []
@@ -315,100 +301,29 @@
             "type": "prometheus",
             "uid": "victoriametrics"
           },
-          "expr": "min(radarr_rootfolder_freespace_bytes)",
-          "instant": false,
-          "range": true
+          "expr": "1 - min(radarr_rootfolder_freespace_bytes) / max(kubelet_volume_stats_capacity_bytes{persistentvolumeclaim=\"abel-video\"})",
+          "instant": true,
+          "range": false
         }
       ]
     },
     {
-      "type": "row",
-      "title": "Téléchargements",
-      "collapsed": false,
+      "type": "timeseries",
+      "title": "Lecture (Jellyfin)",
+      "description": "Débit envoyé par Jellyfin.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "victoriametrics"
+      },
       "gridPos": {
         "x": 0,
         "y": 5,
-        "w": 24,
-        "h": 1
-      },
-      "panels": []
-    },
-    {
-      "type": "timeseries",
-      "title": "File d'attente",
-      "description": "Radarr et Sonarr, par état. importBlocked ou importPending qui dure : à regarder à la main.",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "victoriametrics"
-      },
-      "gridPos": {
-        "x": 0,
-        "y": 6,
         "w": 12,
         "h": 8
       },
       "options": {
         "legend": {
-          "displayMode": "list",
-          "placement": "bottom"
-        },
-        "tooltip": {
-          "mode": "multi",
-          "sort": "desc"
-        }
-      },
-      "fieldConfig": {
-        "defaults": {
-          "unit": "none",
-          "min": 0,
-          "custom": {
-            "lineWidth": 2,
-            "fillOpacity": 10
-          }
-        },
-        "overrides": []
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "datasource": {
-            "type": "prometheus",
-            "uid": "victoriametrics"
-          },
-          "expr": "sum by (download_state) (radarr_queue_total)",
-          "legendFormat": "films : {{download_state}}",
-          "range": true,
-          "instant": false
-        },
-        {
-          "refId": "B",
-          "datasource": {
-            "type": "prometheus",
-            "uid": "victoriametrics"
-          },
-          "expr": "sum by (download_state) (sonarr_queue_total)",
-          "legendFormat": "séries : {{download_state}}",
-          "range": true,
-          "instant": false
-        }
-      ]
-    },
-    {
-      "type": "timeseries",
-      "title": "Débit du pod qBittorrent",
-      "description": "VPN compris : qBittorrent et slskd partagent ce pod.",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "victoriametrics"
-      },
-      "gridPos": {
-        "x": 12,
-        "y": 6,
-        "w": 12,
-        "h": 8
-      },
-      "options": {
-        "legend": {
+          "showLegend": false,
           "displayMode": "list",
           "placement": "bottom"
         },
@@ -421,12 +336,117 @@
         "defaults": {
           "unit": "Bps",
           "min": 0,
+          "noValue": "Pas encore de données",
           "custom": {
             "lineWidth": 2,
-            "fillOpacity": 10
+            "fillOpacity": 8,
+            "showPoints": "never",
+            "spanNulls": 180000,
+            "axisBorderShow": false
           }
         },
-        "overrides": []
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "A"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#338ced"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "victoriametrics"
+          },
+          "expr": "sum(rate(container_network_transmit_bytes_total{namespace=\"media\",pod=~\"jellyfin-.*\",interface=\"eth0\"}[5m]))",
+          "legendFormat": "Envoyé",
+          "range": true,
+          "instant": false
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Téléchargement (qBittorrent)",
+      "description": "Débit du pod : slskd le partage, la musique compte donc aussi.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "victoriametrics"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 5,
+        "w": 12,
+        "h": 8
+      },
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "Bps",
+          "min": 0,
+          "noValue": "Pas encore de données",
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "showPoints": "never",
+            "spanNulls": 180000,
+            "axisBorderShow": false
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "A"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#338ced"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "B"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#e76624"
+                }
+              }
+            ]
+          }
+        ]
       },
       "targets": [
         {
@@ -436,7 +456,7 @@
             "uid": "victoriametrics"
           },
           "expr": "sum(rate(container_network_receive_bytes_total{namespace=\"music\",pod=~\"qbittorrent-.*\",interface=\"eth0\"}[5m]))",
-          "legendFormat": "reçu",
+          "legendFormat": "Reçu",
           "range": true,
           "instant": false
         },
@@ -447,59 +467,95 @@
             "uid": "victoriametrics"
           },
           "expr": "sum(rate(container_network_transmit_bytes_total{namespace=\"music\",pod=~\"qbittorrent-.*\",interface=\"eth0\"}[5m]))",
-          "legendFormat": "envoyé",
+          "legendFormat": "Envoyé",
           "range": true,
           "instant": false
         }
       ]
     },
     {
-      "type": "row",
-      "title": "Bibliothèque",
-      "collapsed": false,
-      "gridPos": {
-        "x": 0,
-        "y": 14,
-        "w": 24,
-        "h": 1
-      },
-      "panels": []
-    },
-    {
-      "type": "stat",
-      "title": "Taille des films",
-      "description": "",
+      "type": "table",
+      "title": "À regarder",
+      "description": "Page d'état des applications.",
       "datasource": {
         "type": "prometheus",
         "uid": "victoriametrics"
       },
       "gridPos": {
         "x": 0,
-        "y": 15,
-        "w": 4,
-        "h": 4
+        "y": 13,
+        "w": 18,
+        "h": 9
       },
       "options": {
-        "colorMode": "background_solid",
-        "graphMode": "area",
-        "textMode": "value",
-        "justifyMode": "center",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "values": false
-        }
+        "showHeader": false,
+        "cellHeight": "sm"
       },
       "fieldConfig": {
         "defaults": {
-          "unit": "bytes",
-          "color": {
-            "mode": "fixed",
-            "fixedColor": "#ffcf5a"
+          "noValue": "Rien à signaler",
+          "custom": {
+            "align": "left",
+            "cellOptions": {
+              "type": "auto",
+              "wrapText": true
+            }
           }
         },
-        "overrides": []
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "type"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 90
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "error": {
+                        "text": "● panne",
+                        "color": "#dc3c3d"
+                      },
+                      "warning": {
+                        "text": "● alerte",
+                        "color": "#fbb315"
+                      },
+                      "notice": {
+                        "text": "info",
+                        "color": "text"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "job"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 90
+              }
+            ]
+          }
+        ]
       },
       "targets": [
         {
@@ -508,31 +564,62 @@
             "type": "prometheus",
             "uid": "victoriametrics"
           },
-          "expr": "max(radarr_movie_filesize_total)",
-          "instant": false,
-          "range": true
+          "instant": true,
+          "range": false,
+          "format": "table",
+          "expr": "max by (type, job, message) ({__name__=~\"(radarr|sonarr|prowlarr)_system_health_issues\",source!=\"UpdateCheck\"})"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true,
+              "Value": true
+            },
+            "indexByName": {
+              "type": 0,
+              "job": 1,
+              "message": 2
+            }
+          }
+        },
+        {
+          "id": "sortBy",
+          "options": {
+            "sort": [
+              {
+                "field": "type"
+              }
+            ]
+          }
         }
       ]
     },
     {
       "type": "stat",
-      "title": "Taille des séries",
-      "description": "",
+      "title": "En file",
+      "description": "Radarr et Sonarr.",
       "datasource": {
         "type": "prometheus",
         "uid": "victoriametrics"
       },
       "gridPos": {
-        "x": 0,
-        "y": 19,
-        "w": 4,
+        "x": 18,
+        "y": 13,
+        "w": 3,
         "h": 4
       },
+      "transparent": true,
       "options": {
-        "colorMode": "background_solid",
-        "graphMode": "area",
+        "colorMode": "none",
+        "graphMode": "none",
         "textMode": "value",
-        "justifyMode": "center",
+        "justifyMode": "auto",
+        "text": {
+          "valueSize": 30
+        },
         "reduceOptions": {
           "calcs": [
             "lastNotNull"
@@ -542,10 +629,11 @@
       },
       "fieldConfig": {
         "defaults": {
-          "unit": "bytes",
+          "unit": "none",
+          "noValue": "–",
           "color": {
             "mode": "fixed",
-            "fixedColor": "#ffcf5a"
+            "fixedColor": "text"
           }
         },
         "overrides": []
@@ -557,9 +645,79 @@
             "type": "prometheus",
             "uid": "victoriametrics"
           },
-          "expr": "max(sonarr_series_filesize_bytes)",
-          "instant": false,
-          "range": true
+          "expr": "sum(radarr_queue_total or sonarr_queue_total) or vector(0)",
+          "instant": true,
+          "range": false
+        }
+      ]
+    },
+    {
+      "type": "stat",
+      "title": "Indexeurs",
+      "description": "En panne dans Prowlarr. Ambre dès 1, rouge à 3.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "victoriametrics"
+      },
+      "gridPos": {
+        "x": 21,
+        "y": 13,
+        "w": 3,
+        "h": 4
+      },
+      "transparent": true,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "auto",
+        "text": {
+          "valueSize": 30
+        },
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "noValue": "–",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": null
+              },
+              {
+                "color": "#fbb315",
+                "value": 1
+              },
+              {
+                "color": "#dc3c3d",
+                "value": 3
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "victoriametrics"
+          },
+          "expr": "sum(prowlarr_indexer_unavailable) or vector(0)",
+          "instant": true,
+          "range": false
         }
       ]
     },
@@ -572,15 +730,23 @@
         "uid": "victoriametrics"
       },
       "gridPos": {
-        "x": 4,
-        "y": 15,
-        "w": 10,
-        "h": 8
+        "x": 18,
+        "y": 17,
+        "w": 6,
+        "h": 5
       },
       "options": {
         "orientation": "horizontal",
         "displayMode": "basic",
-        "showUnfilled": false,
+        "showUnfilled": true,
+        "valueMode": "text",
+        "namePlacement": "left",
+        "sizing": "manual",
+        "minVizHeight": 14,
+        "maxVizHeight": 18,
+        "text": {
+          "valueSize": 13
+        },
         "reduceOptions": {
           "calcs": [
             "lastNotNull"
@@ -592,9 +758,10 @@
         "defaults": {
           "unit": "none",
           "min": 0,
+          "noValue": "Rien sur la période",
           "color": {
             "mode": "fixed",
-            "fixedColor": "#18b3e0"
+            "fixedColor": "#338ced"
           }
         },
         "overrides": []
@@ -615,22 +782,30 @@
     },
     {
       "type": "bargauge",
-      "title": "Demandes par indexeur (24 h)",
-      "description": "Recherches envoyées par Prowlarr.",
+      "title": "Mémoire",
+      "description": "Par conteneur, maintenant.",
       "datasource": {
         "type": "prometheus",
         "uid": "victoriametrics"
       },
       "gridPos": {
-        "x": 14,
-        "y": 15,
-        "w": 10,
+        "x": 0,
+        "y": 22,
+        "w": 12,
         "h": 8
       },
       "options": {
         "orientation": "horizontal",
         "displayMode": "basic",
-        "showUnfilled": false,
+        "showUnfilled": true,
+        "valueMode": "text",
+        "namePlacement": "left",
+        "sizing": "manual",
+        "minVizHeight": 14,
+        "maxVizHeight": 18,
+        "text": {
+          "valueSize": 13
+        },
         "reduceOptions": {
           "calcs": [
             "lastNotNull"
@@ -640,11 +815,12 @@
       },
       "fieldConfig": {
         "defaults": {
-          "unit": "none",
+          "unit": "bytes",
           "min": 0,
+          "noValue": "Rien sur la période",
           "color": {
             "mode": "fixed",
-            "fixedColor": "#18b3e0"
+            "fixedColor": "#338ced"
           }
         },
         "overrides": []
@@ -656,116 +832,54 @@
             "type": "prometheus",
             "uid": "victoriametrics"
           },
-          "expr": "sort_desc(sum by (indexer) (increase(prowlarr_indexer_queries_total[24h])) > 0)",
-          "legendFormat": "{{indexer}}",
+          "expr": "sort_desc(topk(8, sum by (container) (container_memory_working_set_bytes{namespace=\"media\",container!=\"\",container!~\"POD|exportarr|oauth2-proxy\"})))",
+          "legendFormat": "{{container}}",
           "instant": true,
           "range": false
         }
       ]
     },
     {
-      "type": "row",
-      "title": "Services",
-      "collapsed": false,
-      "gridPos": {
-        "x": 0,
-        "y": 23,
-        "w": 24,
-        "h": 1
-      },
-      "panels": []
-    },
-    {
-      "type": "timeseries",
-      "title": "Problèmes signalés",
-      "description": "Page « État » de chaque application : indexeur en panne, disque absent, client injoignable.",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "victoriametrics"
-      },
-      "gridPos": {
-        "x": 0,
-        "y": 24,
-        "w": 12,
-        "h": 8
-      },
-      "options": {
-        "legend": {
-          "displayMode": "list",
-          "placement": "bottom"
-        },
-        "tooltip": {
-          "mode": "multi",
-          "sort": "desc"
-        }
-      },
-      "fieldConfig": {
-        "defaults": {
-          "unit": "none",
-          "min": 0,
-          "custom": {
-            "lineWidth": 2,
-            "fillOpacity": 10
-          }
-        },
-        "overrides": []
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "datasource": {
-            "type": "prometheus",
-            "uid": "victoriametrics"
-          },
-          "expr": "sum by (job) ({__name__=~\"(radarr|sonarr|prowlarr)_system_health_issues\"})",
-          "legendFormat": "{{job}}",
-          "range": true,
-          "instant": false
-        },
-        {
-          "refId": "B",
-          "datasource": {
-            "type": "prometheus",
-            "uid": "victoriametrics"
-          },
-          "expr": "sum(prowlarr_indexer_unavailable)",
-          "legendFormat": "indexeurs indisponibles",
-          "range": true,
-          "instant": false
-        }
-      ]
-    },
-    {
-      "type": "timeseries",
-      "title": "Jellyfin : débit envoyé",
-      "description": "Lectures en cours, vues depuis le réseau du pod.",
+      "type": "bargauge",
+      "title": "CPU, moyenne sur 1 h",
+      "description": "100 % = un cœur. Un pic de Jellyfin : transcodage.",
       "datasource": {
         "type": "prometheus",
         "uid": "victoriametrics"
       },
       "gridPos": {
         "x": 12,
-        "y": 24,
+        "y": 22,
         "w": 12,
         "h": 8
       },
       "options": {
-        "legend": {
-          "displayMode": "list",
-          "placement": "bottom"
+        "orientation": "horizontal",
+        "displayMode": "basic",
+        "showUnfilled": true,
+        "valueMode": "text",
+        "namePlacement": "left",
+        "sizing": "manual",
+        "minVizHeight": 14,
+        "maxVizHeight": 18,
+        "text": {
+          "valueSize": 13
         },
-        "tooltip": {
-          "mode": "multi",
-          "sort": "desc"
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false
         }
       },
       "fieldConfig": {
         "defaults": {
-          "unit": "Bps",
+          "unit": "percentunit",
           "min": 0,
-          "custom": {
-            "lineWidth": 2,
-            "fillOpacity": 10
+          "noValue": "Rien sur la période",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#338ced"
           }
         },
         "overrides": []
@@ -777,108 +891,10 @@
             "type": "prometheus",
             "uid": "victoriametrics"
           },
-          "expr": "sum(rate(container_network_transmit_bytes_total{namespace=\"media\",pod=~\"jellyfin-.*\",interface=\"eth0\"}[5m]))",
-          "legendFormat": "envoyé",
-          "range": true,
-          "instant": false
-        }
-      ]
-    },
-    {
-      "type": "timeseries",
-      "title": "Mémoire",
-      "description": "Par conteneur.",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "victoriametrics"
-      },
-      "gridPos": {
-        "x": 0,
-        "y": 32,
-        "w": 12,
-        "h": 8
-      },
-      "options": {
-        "legend": {
-          "displayMode": "list",
-          "placement": "bottom"
-        },
-        "tooltip": {
-          "mode": "multi",
-          "sort": "desc"
-        }
-      },
-      "fieldConfig": {
-        "defaults": {
-          "unit": "bytes",
-          "min": 0,
-          "custom": {
-            "lineWidth": 2,
-            "fillOpacity": 10
-          }
-        },
-        "overrides": []
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "datasource": {
-            "type": "prometheus",
-            "uid": "victoriametrics"
-          },
-          "expr": "sum by (container) (container_memory_working_set_bytes{namespace=\"media\",container!=\"\",container!=\"POD\",container!=\"exportarr\"})",
+          "expr": "sort_desc(topk(8, sum by (container) (rate(container_cpu_usage_seconds_total{namespace=\"media\",container!=\"\",container!~\"POD|exportarr|oauth2-proxy\"}[1h]))))",
           "legendFormat": "{{container}}",
-          "range": true,
-          "instant": false
-        }
-      ]
-    },
-    {
-      "type": "timeseries",
-      "title": "CPU",
-      "description": "Cœurs utilisés, par conteneur. Un pic de Jellyfin : transcodage.",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "victoriametrics"
-      },
-      "gridPos": {
-        "x": 12,
-        "y": 32,
-        "w": 12,
-        "h": 8
-      },
-      "options": {
-        "legend": {
-          "displayMode": "list",
-          "placement": "bottom"
-        },
-        "tooltip": {
-          "mode": "multi",
-          "sort": "desc"
-        }
-      },
-      "fieldConfig": {
-        "defaults": {
-          "unit": "none",
-          "min": 0,
-          "custom": {
-            "lineWidth": 2,
-            "fillOpacity": 10
-          }
-        },
-        "overrides": []
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "datasource": {
-            "type": "prometheus",
-            "uid": "victoriametrics"
-          },
-          "expr": "sum by (container) (rate(container_cpu_usage_seconds_total{namespace=\"media\",container!=\"\",container!=\"POD\",container!=\"exportarr\"}[5m]))",
-          "legendFormat": "{{container}}",
-          "range": true,
-          "instant": false
+          "instant": true,
+          "range": false
         }
       ]
     }

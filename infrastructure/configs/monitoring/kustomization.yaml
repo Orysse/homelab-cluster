@@ -10,7 +10,7 @@ resources:
   - grafana-route.yaml
 # Our dashboards (Grafana: dashboardsConfigMaps). Their queries are full of {{...}} and
 # $__ variables: Flux must not substitute them. Fixed name: the chart refers to it.
-# Each <name>.json is generated from <name>.jq (jq -n -f <name>.jq > <name>.json).
+# Each <name>.json is generated from <name>.jq (jq -L . -n -f <name>.jq > <name>.json; shared look: lib.jq).
 configMapGenerator:
   - name: grafana-dashboards-homelab
     namespace: monitoring

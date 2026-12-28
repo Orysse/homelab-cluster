@@ -147,15 +147,15 @@ spec:
       community:
         node-exporter:
           gnetId: 1860
-          revision: 45
+          revision: 46
           datasource: VictoriaMetrics
         kubernetes-global:
           gnetId: 15757
-          revision: 43
+          revision: 47
           datasource: VictoriaMetrics
         kubernetes-namespaces:
           gnetId: 15758
-          revision: 46
+          revision: 48
           datasource: VictoriaMetrics
         kubernetes-nodes:
           gnetId: 15759
@@ -163,7 +163,7 @@ spec:
           datasource: VictoriaMetrics
         kubernetes-pods:
           gnetId: 15760
-          revision: 41
+          revision: 43
           datasource: VictoriaMetrics
         cilium-agent:
           gnetId: 16611
@@ -179,7 +179,7 @@ spec:
           datasource: VictoriaMetrics
         cloudnative-pg:
           gnetId: 20417
-          revision: 4
+          revision: 5
           datasource: VictoriaMetrics
         flux-cluster:
           url: https://raw.githubusercontent.com/fluxcd/flux2-monitoring-example/7ab65dc8b90f7a6751d88f18bbb4e1bee33bf334/monitoring/configs/dashboards/cluster.json
